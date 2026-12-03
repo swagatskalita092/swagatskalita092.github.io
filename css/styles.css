@@ -590,6 +590,39 @@ section { padding: 80px 0; }
   fill: var(--ink-faint);
 }
 
+/* ---------- Mini chart (small real-data bar comparisons) ---------- */
+
+.mini-chart {
+  margin-top: 8px;
+  padding: 20px 16px;
+  background: var(--bg-alt);
+  border-radius: var(--radius-md);
+}
+
+.mini-chart svg { width: 100%; height: auto; display: block; }
+
+.mc-track { fill: var(--border); }
+.mc-bar   { fill: var(--accent); }
+
+.mc-label {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink-soft);
+}
+.mc-value {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--ink);
+}
+.mc-caption {
+  margin-top: 6px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
 /* ---------- Project cards (still used on the Work page) ---------- */
 
 .project-grid {

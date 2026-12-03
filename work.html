@@ -60,6 +60,22 @@
           <div class="stat"><b>113</b><span>AI guardrails (106 prompt rules, 7 automated checks)</span></div>
           <div class="stat"><b>580+</b><span>Commits on main</span></div>
         </div>
+        <div class="mini-chart">
+          <figure style="margin:0;">
+            <svg viewBox="0 0 600 110" role="img" aria-label="Test suite composition: 469 backend tests and 82 frontend tests, 551 total, all currently passing in CI.">
+              <rect class="mc-track" x="150" y="20" width="380" height="22" rx="4"/>
+              <rect class="mc-bar" x="150" y="20" width="380" height="22" rx="4"/>
+              <text class="mc-label" x="140" y="36" text-anchor="end">Backend</text>
+              <text class="mc-value" x="538" y="36">469</text>
+              <rect class="mc-track" x="150" y="62" width="380" height="22" rx="4"/>
+              <rect class="mc-bar" x="150" y="62" width="66.3" height="22" rx="4"/>
+              <text class="mc-label" x="140" y="78" text-anchor="end">Frontend</text>
+              <text class="mc-value" x="224" y="78">82</text>
+            </svg>
+            <figcaption class="mc-caption">551 automated tests in CI right now — 469 backend (pytest), 82 frontend. Real, current counts, not a snapshot from launch.</figcaption>
+          </figure>
+        </div>
+
         <p style="font-size:0.9rem; color:var(--ink-faint);">I'd rather state the gaps than hide them: no staging environment yet, no error-tracking service, and a couple of unused dependencies. The full list is in the public engineering dossier.</p>
         <div class="card-links">
           <a href="https://clearscan.fyi" target="_blank" rel="noopener">Live site ↗</a>
@@ -83,6 +99,22 @@
           <div class="stat"><b>28</b><span>Tests on every push/PR (CI)</span></div>
           <div class="stat"><b>4</b><span>Bugs found & fixed in outbox chaos tests</span></div>
         </div>
+        <div class="mini-chart">
+          <figure style="margin:0;">
+            <svg viewBox="0 0 600 110" role="img" aria-label="Checkout latency under load: p50 is 150 milliseconds, p99 is 1.2 seconds, about 8 times higher.">
+              <rect class="mc-track" x="150" y="20" width="380" height="22" rx="4"/>
+              <rect class="mc-bar" x="150" y="20" width="47.5" height="22" rx="4"/>
+              <text class="mc-label" x="140" y="36" text-anchor="end">p50</text>
+              <text class="mc-value" x="205" y="36">150 ms</text>
+              <rect class="mc-track" x="150" y="62" width="380" height="22" rx="4"/>
+              <rect class="mc-bar" x="150" y="62" width="380" height="22" rx="4"/>
+              <text class="mc-label" x="140" y="78" text-anchor="end">p99</text>
+              <text class="mc-value" x="538" y="78">1.2 s</text>
+            </svg>
+            <figcaption class="mc-caption">500-user Locust load test across 3 replicas — p99 is about 8x p50; both are measured values from the same real run, not estimates.</figcaption>
+          </figure>
+        </div>
+
 
         <h4 style="margin:20px 0 4px; font-size:0.95rem;">What actually broke, and what caught it</h4>
         <div class="failure-seq">
