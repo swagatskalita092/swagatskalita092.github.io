@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Swagat Kalita — Software Engineer</title>
-  <meta name="description" content="Swagat Kalita — Software Engineer building verified, adversarially-tested systems: ClearScan, FlashBuy, the Stack Overflow Pipeline, and the Fullproof Project Toolkit.">
+  <title>Swagat Kalita · Software Engineer</title>
+  <meta name="description" content="Swagat Kalita, Software Engineer building verified, adversarially-tested systems: ClearScan, FlashBuy, the Stack Overflow Pipeline, and the Fullproof Project Toolkit.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Swagat Kalita — Software Engineer">
-  <meta property="og:description" content="Swagat Kalita — Software Engineer building verified, adversarially-tested systems: ClearScan, FlashBuy, the Stack Overflow Pipeline, and the Fullproof Project Toolkit.">
+  <meta property="og:title" content="Swagat Kalita · Software Engineer">
+  <meta property="og:description" content="Swagat Kalita, Software Engineer building verified, adversarially-tested systems: ClearScan, FlashBuy, the Stack Overflow Pipeline, and the Fullproof Project Toolkit.">
   <meta property="og:url" content="https://swagatskalita092.github.io/">
   <meta property="og:image" content="https://swagatskalita092.github.io/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Swagat Kalita — Software Engineer">
-  <meta name="twitter:description" content="Swagat Kalita — Software Engineer building verified, adversarially-tested systems: ClearScan, FlashBuy, the Stack Overflow Pipeline, and the Fullproof Project Toolkit.">
+  <meta name="twitter:title" content="Swagat Kalita · Software Engineer">
+  <meta name="twitter:description" content="Swagat Kalita, Software Engineer building verified, adversarially-tested systems: ClearScan, FlashBuy, the Stack Overflow Pipeline, and the Fullproof Project Toolkit.">
   <meta name="twitter:image" content="https://swagatskalita092.github.io/assets/og-image.jpg">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -69,13 +69,13 @@
           <div class="ep-main">
             <span class="ep-num">01 / Product</span>
             <h3>ClearScan</h3>
-            <p class="ep-sub">A live product with real users.</p>
-            <p class="ep-desc">It's a real, live resume-scoring and job-matching platform, not a demo. I built and run it myself, end to end: a deterministic TF-IDF scoring engine, Supabase Auth and PostgreSQL with row-level security, and Stripe Checkout with signed, idempotent webhooks.</p>
+            <p class="ep-sub">An online product with real users.</p>
+            <p class="ep-desc">A real resume-scoring and job-matching platform, not a demo. I built it: a deterministic TF-IDF scoring engine, Supabase Auth and PostgreSQL with row-level security, and Stripe Checkout with signed, idempotent webhooks. Updates have stopped, but ClearScan will remain online.</p>
             <p class="ep-tags">FastAPI · React · Supabase · Stripe</p>
             <a href="work.html#clearscan" class="ep-link">Read the product case study ↗</a>
           </div>
           <aside class="ep-evidence">
-            <span class="ep-evidence-label">Live product</span>
+            <span class="ep-evidence-label">Real product</span>
             <ul>
               <li>100+ users</li>
               <li>1000+ scans run</li>
@@ -90,7 +90,7 @@
             <span class="ep-num">02 / Systems</span>
             <h3>FlashBuy</h3>
             <p class="ep-sub">A split-brain failure. A fencing-token fix.</p>
-            <p class="ep-desc">A flash-sale checkout backend built around one rule: stock can never be oversold, no matter how many buyers hit it at once. I used row-level locking, idempotency keys, and leader election to enforce that — then killed the leader, Redis, and Postgres mid-sale on purpose to see if it would hold.</p>
+            <p class="ep-desc">A flash-sale checkout backend built around one rule: stock can never be oversold, no matter how many buyers hit it at once. I used row-level locking, idempotency keys, and leader election to enforce that, then killed the leader, Redis, and Postgres mid-sale on purpose to see if it would hold.</p>
             <p class="ep-tags">FastAPI · PostgreSQL · Redis · Locust</p>
             <a href="work.html#flashbuy" class="ep-link">Read the failure investigation ↗</a>
           </div>
@@ -106,19 +106,20 @@
 
         <article class="evidence-project reveal">
           <div class="ep-main">
-            <span class="ep-num">03 / Data</span>
-            <h3>Survey Pipeline</h3>
-            <p class="ep-sub">Protecting publication from silently wrong data.</p>
-            <p class="ep-desc">An Airflow and dbt pipeline over 154,000+ real Stack Overflow Developer Survey responses. It publishes through a candidate/publish pattern, so a bad or partial run can never become the public answer. I tested that by running six real failure injections against the live stack by hand.</p>
-            <p class="ep-tags">Airflow · dbt · PostgreSQL · Docker</p>
+            <span class="ep-num">03 / Data + AI</span>
+            <h3>Stack Overflow Pipeline with an AI on-call agent</h3>
+            <p class="ep-sub">Bad data can't publish. The AI agent can't act alone.</p>
+            <p class="ep-desc">An Airflow and dbt pipeline over 154,000+ real Stack Overflow Developer Survey responses. It publishes through a candidate/publish pattern, so a bad or partial run can never become the public answer. I tested that with six hand-run failure injections. When a run fails, a LangGraph agent reads the evidence, names the cause with quoted log lines, and waits for a person to approve any state change. A model I fine-tuned screens the logs for hidden instructions first.</p>
+            <p class="ep-tags">Airflow · dbt · PostgreSQL · LangGraph · Gemini · PyTorch</p>
             <a href="work.html#sopipeline" class="ep-link">Read the investigation ↗</a>
           </div>
           <aside class="ep-evidence">
-            <span class="ep-evidence-label">Data correctness</span>
+            <span class="ep-evidence-label">Data + AI safety</span>
             <ul>
               <li>154K+ survey rows</li>
               <li>1 of 6 injections got through</li>
-              <li>7 quality checks, 4 block</li>
+              <li>106 tests on the AI agent</li>
+              <li>Guard model: F1 0.90 vs 0.40 for keyword rules</li>
             </ul>
           </aside>
         </article>
@@ -128,15 +129,15 @@
             <span class="ep-num">04 / Methodology</span>
             <h3>Fullproof Project Toolkit</h3>
             <p class="ep-sub">A repeatable method for interview-ready engineering.</p>
-            <p class="ep-desc">The actual method behind the three projects above, written down as a public repo so anyone can follow it: name the risks first, build in phases, test it adversarially, document the results honestly. It's packaged as thirteen Claude skills and nine docs, with a tagged v1.0.0 release, and now a standalone Claude Code agent that can run the whole pipeline on its own and hand back one verified report.</p>
-            <p class="ep-tags">Methodology · 13 Claude skills · 1 agent · CI</p>
+            <p class="ep-desc">The actual method behind the three projects above, written down as a public repo so anyone can follow it: name the risks first, build in phases, test it adversarially, document the results honestly. It's packaged as fifteen Claude skills and nine docs, released as v1.1.1. One of the skills is Fullproof Autopilot, an agent that picks an idea, builds it, attacks it, and documents it, with three human checkpoints. Two finished projects built with it ship in the repo.</p>
+            <p class="ep-tags">Methodology · 15 Claude skills · autopilot agent · CI</p>
             <a href="work.html#fullproof" class="ep-link">Explore the repository ↗</a>
           </div>
           <aside class="ep-evidence">
             <span class="ep-evidence-label">Open source</span>
             <ul>
-              <li>13 importable skills</li>
-              <li>1 autonomous pipeline agent</li>
+              <li>15 importable skills</li>
+              <li>2 projects built by the agent</li>
               <li>9 methodology docs</li>
               <li>DOI archived on Zenodo</li>
             </ul>
@@ -157,11 +158,11 @@
       <div class="exp-list reveal">
         <div class="exp-item">
           <div class="exp-role">M.Sc. Informatik</div>
-          <div class="exp-org"><span>University of Passau</span><span>2024 — Expected 2027</span></div>
+          <div class="exp-org"><span>University of Passau</span><span>2024 – Expected 2027</span></div>
         </div>
         <div class="exp-item">
           <div class="exp-role">B.Tech, Computer Science and Engineering</div>
-          <div class="exp-org"><span>SRM Institute of Science and Technology</span><span>2020 — 2024</span></div>
+          <div class="exp-org"><span>SRM Institute of Science and Technology</span><span>2020 – 2024</span></div>
         </div>
       </div>
     </div>
@@ -177,7 +178,7 @@
       <div class="exp-list reveal">
         <div class="exp-item">
           <div class="exp-role">Generative Adversarial Network Art Generator for Sculpture Analysis</div>
-          <div class="exp-org"><span>IEEE IC3IoT 2024 — with Parag Mahajan, Sharanya Selvaraj</span><span>Apr 2024</span></div>
+          <div class="exp-org"><span>IEEE IC3IoT 2024, with Parag Mahajan, Sharanya Selvaraj</span><span>Apr 2024</span></div>
           <ul>
             <li><a href="https://doi.org/10.1109/IC3IoT60841.2024.10550289" target="_blank" rel="noopener">DOI: 10.1109/IC3IoT60841.2024.10550289 ↗</a> · <a href="https://www.researchgate.net/publication/381359629_Generative_Adversarial_Network_Art_Generator_for_Sculpture_Analysis" target="_blank" rel="noopener">ResearchGate ↗</a></li>
           </ul>
@@ -198,17 +199,17 @@
 
       <div class="exp-list reveal">
         <div class="exp-item">
-          <div class="exp-role">Software Engineer, ClearScan (independent product)</div>
-          <div class="exp-org"><span>clearscan.fyi — live resume-scoring and job-matching platform</span><span>Apr 2026 — Present</span></div>
+          <div class="exp-role">Software Engineer, ClearScan</div>
+          <div class="exp-org"><span>clearscan.fyi: resume-scoring and job-matching platform</span><span>Apr 2026 – Dec 2026</span></div>
           <ul>
-            <li>Built and run end to end: React frontend, FastAPI backend, Supabase Auth and PostgreSQL with Row Level Security.</li>
+            <li>Built it with a React frontend, FastAPI backend, Supabase Auth and PostgreSQL with Row Level Security.</li>
             <li>Deterministic TF-IDF scoring engine, Stripe Checkout with idempotent signed webhooks, 551 tests in CI.</li>
           </ul>
         </div>
 
         <div class="exp-item">
           <div class="exp-role">Data Analyst Intern</div>
-          <div class="exp-org"><span>InfoTech Solution — IT &amp; Telecom System Integrator</span><span>Nov 2023 — Aug 2024</span></div>
+          <div class="exp-org"><span>InfoTech Solution, IT &amp; Telecom System Integrator</span><span>Nov 2023 – Aug 2024</span></div>
           <ul>
             <li>Consolidated manual Excel sources into a single SQL-driven reporting layer, cutting KPI prep from 3 hours to under 1.</li>
             <li>Validated batches of 10K+ records using SQL, Python, Excel and Power BI.</li>
@@ -217,9 +218,9 @@
 
         <div class="exp-item">
           <div class="exp-role">Software Engineering Intern</div>
-          <div class="exp-org"><span>Trubits (Libresoft Technology Pvt. Ltd.)</span><span>Jul 2023 — Oct 2023</span></div>
+          <div class="exp-org"><span>Trubits (Libresoft Technology Pvt. Ltd.)</span><span>Jul 2023 – Oct 2023</span></div>
           <ul>
-            <li>Built a prototype internal file management system with Django, PostgreSQL, HTML/CSS/JS — upload, search, sharing.</li>
+            <li>Built a prototype internal file management system with Django, PostgreSQL, HTML/CSS/JS: upload, search, sharing.</li>
             <li>Designed the relational schema and cut average query runtime from 9s to 5s by indexing and restructuring.</li>
           </ul>
         </div>
