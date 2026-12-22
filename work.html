@@ -102,11 +102,12 @@
           </svg>
         </div>
         <div class="stat-row">
+          <div class="stat"><b>22 / 22</b><span>Right cause with live Gemini, on my own test incidents</span></div>
           <div class="stat"><b>115</b><span>Agent tests</span></div>
           <div class="stat"><b>0.90 vs 0.40</b><span>F1 on unseen logs: my fine-tuned guard vs keyword rules</span></div>
           <div class="stat"><b>0 / 246</b><span>Real log lines wrongly flagged</span></div>
         </div>
-        <p style="font-size:0.92rem; color:var(--ink-faint); margin-top:4px;"><strong>Best catch:</strong> a planted log line could trick the model into renaming a data failure as a harmless crash, which allowed a retry. The rule no longer trusts the model's label. Accuracy with a live model isn't measured yet.</p>
+        <p style="font-size:0.92rem; color:var(--ink-faint); margin-top:4px;"><strong>Best catch:</strong> a planted log line could trick the model into renaming a data failure as a harmless crash, which allowed a retry. The rule no longer trusts the model's label. The incident set is small and I wrote it, so 22 of 22 is a good sign, not a guarantee.</p>
 
         <div class="card-links">
           <a href="https://github.com/swagatskalita092/Stack_Overflow_Pipeline" target="_blank" rel="noopener">GitHub ↗</a>
@@ -126,6 +127,7 @@
         <div class="stat-row">
           <div class="stat"><b>84%</b><span>Relevant documents found in the top 10, vs 65% for keyword search</span></div>
           <div class="stat"><b>5,183</b><span>Research abstracts in the search test, 300 questions</span></div>
+          <div class="stat"><b>30 / 30</b><span>Live answers correct, on three short documents</span></div>
           <div class="stat"><b>63</b><span>Tests, run on every push</span></div>
         </div>
         <p style="font-size:0.92rem; color:var(--ink-faint); margin-top:4px;"><strong>Best catch:</strong> a small set of documents stored next to a large one got zero search results, with no error. A test now shows the bug and the fix side by side. I also tried hybrid search and a reranker. They made results worse, so I left them out.</p>
