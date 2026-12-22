@@ -39,7 +39,7 @@
 
   <div class="page-hero wrap">
     <h1>Work</h1>
-    <p>Four projects, each built around one real rule, tested on purpose to see if that rule actually holds. For the two systems-level builds below, I've included the specific failure I found and how I caught it, not just a claim that things "should" work. Each one also puts AI to work with a check around it: ClearScan's guarded writing features, FlashBuy's number-checked explanations, the Stack Overflow pipeline's on-call agent, and the Fullproof toolkit's autopilot.</p>
+    <p>Five projects. For each one: what it does, the numbers, and what broke.</p>
   </div>
 
   <section style="padding-top:24px;">
@@ -52,95 +52,19 @@
         </div>
         <h3 style="font-size:1.6rem;">ClearScan</h3>
         <div class="role">Software Engineer · clearscan.fyi · Apr 2026 – Dec 2026</div>
-        <p>ClearScan is a real resume-scoring and job-matching platform, not a portfolio demo. I built it. Updates have stopped, but ClearScan will remain online. The scoring engine is deterministic: scikit-learn TF-IDF over a 137-skill taxonomy and 62 O*NET job profiles, with a hand-set calibration curve so the same input scores the same way every time. It runs on Supabase Auth and PostgreSQL with row-level security, and Stripe Checkout handles payments with signed, idempotent webhooks across nine event types. Two AI-assisted features, bullet rewrites and cover letters, are free to use and apply an LLM on top of that deterministic core rather than replacing it. A deterministic layer afterward checks every generated letter for invented numbers, tools, durations or motivation, phrasing copied from the posting, inflated wording, and honest resume gaps mistaken for fabrication, documented in full in the <a href="https://github.com/swagatskalita092/clearscan-engineering/blob/main/docs/05-ai-that-doesnt-invent.md" target="_blank" rel="noopener" style="text-decoration:underline;">engineering dossier</a>.</p>
+        <p>A resume scanner that scores a resume against one job ad and shows the reasons. The score comes from fixed rules, so the same resume always gets the same number. Claude only writes cover letters and bullet rewrites, guarded by 113 rules and checks against invented facts. Updates have stopped, but ClearScan will remain online.</p>
         <div class="stat-row">
           <div class="stat"><b>1000+</b><span>Scans run</span></div>
-          <div class="stat"><b>100+</b><span>Users</span></div>
+          <div class="stat"><b>120+</b><span>Users</span></div>
           <div class="stat"><b>551</b><span>Automated tests (469 backend, 82 frontend)</span></div>
           <div class="stat"><b>113</b><span>AI guardrails (106 prompt rules, 7 automated checks)</span></div>
           <div class="stat"><b>580+</b><span>Commits on main</span></div>
         </div>
-        <div class="mini-chart">
-          <figure style="margin:0;">
-            <svg viewBox="0 0 600 110" role="img" aria-label="Test suite composition: 469 backend tests and 82 frontend tests, 551 total, all currently passing in CI.">
-              <rect class="mc-track" x="150" y="20" width="380" height="22" rx="4"/>
-              <rect class="mc-bar" x="150" y="20" width="380" height="22" rx="4"/>
-              <text class="mc-label" x="140" y="36" text-anchor="end">Backend</text>
-              <text class="mc-value" x="538" y="36">469</text>
-              <rect class="mc-track" x="150" y="62" width="380" height="22" rx="4"/>
-              <rect class="mc-bar" x="150" y="62" width="66.3" height="22" rx="4"/>
-              <text class="mc-label" x="140" y="78" text-anchor="end">Frontend</text>
-              <text class="mc-value" x="224" y="78">82</text>
-            </svg>
-            <figcaption class="mc-caption">551 automated tests in CI: 469 backend (pytest), 82 frontend. Real counts, not estimates.</figcaption>
-          </figure>
-        </div>
-
-        <p style="font-size:0.9rem; color:var(--ink-faint);">I'd rather state the gaps than hide them: no staging environment yet, no error-tracking service, and a couple of unused dependencies. The full list is in the public engineering dossier.</p>
+        <p style="font-size:0.92rem; color:var(--ink-faint);"><strong>What I removed:</strong> a second AI model that checked the first one. It caught only about half of eight known false claims, so I replaced it with faster checks in plain code.</p>
         <div class="card-links">
           <a href="https://clearscan.fyi" target="_blank" rel="noopener">Live site ↗</a>
           <a href="https://github.com/swagatskalita092/clearscan-engineering" target="_blank" rel="noopener">Engineering dossier ↗</a>
           <a href="https://doi.org/10.5281/zenodo.24084738" target="_blank" rel="noopener">Zenodo DOI ↗</a>
-        </div>
-      </article>
-
-      <article class="project-card reveal" id="flashbuy" style="padding:40px; margin-bottom:28px;">
-        <div class="tag-row">
-          <span class="tag accent">Chaos-tested</span>
-          <span class="tag">FastAPI · PostgreSQL · Redis · RabbitMQ · Docker · Locust</span>
-        </div>
-        <h3 style="font-size:1.6rem;">FlashBuy</h3>
-        <div class="role">Flash-sale checkout backend</div>
-        <p>A checkout API for limited stock that a lot of people want at once. The rule it has to hold: stock can never be oversold, no matter how many buyers hit it at the same time. It uses row-level locking (<code>SELECT FOR UPDATE</code>), idempotency keys, a Redis-backed waiting room with token-bucket admission, and leader election across replicas with an epoch fencing token - that last piece got added after someone pointed out a split-brain gap in an earlier version.</p>
-        <p>A later piece proves a different rule: once an order is confirmed, a completely separate fulfillment service, with its own database and no shared transaction, has to find out reliably. That's a transactional outbox: confirming an order writes its event in the same commit as the status change, a dedicated publisher only marks it sent once RabbitMQ confirms receipt, and the consumer keeps its own idempotent inbox so a duplicate delivery never becomes a duplicate job. Chaos-testing it against the real containers, publisher crash, consumer crash, a sustained broker outage, a poison message, found and fixed four real bugs along the way.</p>
-        <p>Two later additions: a bot detector at the waiting room that flags inhumanly regular timing, with its blind spot documented, and an LLM explainer for tickets and incidents. Every number the model writes must match a real fact from the system, or the text is thrown away and a plain template is shown instead.</p>
-        <div class="stat-row">
-          <div class="stat"><b>500 / 500</b><span>Checkouts, zero oversold</span></div>
-          <div class="stat"><b>p50 150ms / p99 1.2s</b><span>500 Locust users, 3 replicas</span></div>
-          <div class="stat"><b>53</b><span>Tests on every push/PR (CI)</span></div>
-          <div class="stat"><b>4</b><span>Bugs found & fixed in outbox chaos tests</span></div>
-        </div>
-        <div class="mini-chart">
-          <figure style="margin:0;">
-            <svg viewBox="0 0 600 110" role="img" aria-label="Checkout latency under load: p50 is 150 milliseconds, p99 is 1.2 seconds, about 8 times higher.">
-              <rect class="mc-track" x="150" y="20" width="380" height="22" rx="4"/>
-              <rect class="mc-bar" x="150" y="20" width="47.5" height="22" rx="4"/>
-              <text class="mc-label" x="140" y="36" text-anchor="end">p50</text>
-              <text class="mc-value" x="205" y="36">150 ms</text>
-              <rect class="mc-track" x="150" y="62" width="380" height="22" rx="4"/>
-              <rect class="mc-bar" x="150" y="62" width="380" height="22" rx="4"/>
-              <text class="mc-label" x="140" y="78" text-anchor="end">p99</text>
-              <text class="mc-value" x="538" y="78">1.2 s</text>
-            </svg>
-            <figcaption class="mc-caption">500-user Locust load test across 3 replicas: p99 is about 8x p50; both are measured values from the same real run, not estimates.</figcaption>
-          </figure>
-        </div>
-
-
-        <h4 style="margin:20px 0 4px; font-size:0.95rem;">What actually broke, and what caught it</h4>
-        <div class="failure-seq">
-          <svg viewBox="0 0 760 170" role="img" aria-label="Failure sequence: connection pool exhausted under load, caught by requests failing with raw 500 errors, fixed by resizing the pool and returning a proper 503 on transient errors, verified by a regression test.">
-            <line class="fs-line" x1="120" y1="60" x2="330" y2="60"/>
-            <line class="fs-line" x1="450" y1="60" x2="650" y2="60"/>
-            <circle class="fs-node fail" cx="70" cy="60" r="34"/>
-            <circle class="fs-node catch" cx="390" cy="60" r="34"/>
-            <circle class="fs-node fix" cx="700" cy="60" r="34"/>
-            <text class="fs-label" x="70" y="65" text-anchor="middle">FAIL</text>
-            <text class="fs-label" x="390" y="65" text-anchor="middle">CAUGHT</text>
-            <text class="fs-label" x="700" y="65" text-anchor="middle">FIXED</text>
-            <text class="fs-detail" x="70" y="118" text-anchor="middle">Connection pool</text>
-            <text class="fs-detail" x="70" y="132" text-anchor="middle">exhausted under load</text>
-            <text class="fs-detail" x="390" y="118" text-anchor="middle">Requests failed with</text>
-            <text class="fs-detail" x="390" y="132" text-anchor="middle">raw 500 errors</text>
-            <text class="fs-detail" x="700" y="118" text-anchor="middle">Pool resized, proper</text>
-            <text class="fs-detail" x="700" y="132" text-anchor="middle">503 on transient errors</text>
-          </svg>
-        </div>
-        <p style="font-size:0.9rem; color:var(--ink-faint); margin-top:4px;">That's commit a512729. A second bug, a post-commit false-failure race (e20d769), turned up and got fixed the same way. In chaos testing, I killed the leader, Redis, and Postgres mid-sale by hand: zero duplicate orders came out of it, though killing Redis did lose the in-memory waiting-room state, which I've documented rather than hidden.</p>
-
-        <div class="card-links">
-          <a href="https://github.com/swagatskalita092/flashbuy" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://doi.org/10.5281/zenodo.24279725" target="_blank" rel="noopener">Zenodo DOI ↗</a>
         </div>
       </article>
 
@@ -149,9 +73,9 @@
           <span class="tag accent">Data + AI agent</span>
           <span class="tag">Python · Airflow · dbt · PostgreSQL · LangGraph · Gemini · PyTorch</span>
         </div>
-        <h3 style="font-size:1.6rem;">Stack Overflow Pipeline with an AI On-Call Agent</h3>
-        <div class="role">Analytics pipeline over two real survey years, plus an agent that investigates its failures</div>
-        <p>An Airflow and dbt pipeline over 154,000+ real Stack Overflow Developer Survey responses from 2023 and 2024. The rule it has to hold: a bad or partial run can never become the published answer. It uses a candidate/publish pattern with a per-year monotonicity guard, CI that runs against hand-calculated fixtures, and a live static dashboard that regenerates from whatever's actually been published.</p>
+        <h3 style="font-size:1.6rem;">AI On-Call Agent for a data pipeline</h3>
+        <div class="role">Stack Overflow survey pipeline · 154,621 real answers</div>
+        <p>An Airflow and dbt pipeline that publishes only data that passed its checks. When a run fails, a LangGraph agent reads the logs, names the cause and quotes the proof. Plain code checks the proposal, and nothing changes until a person approves.</p>
         <div class="stat-row">
           <div class="stat"><b>154,621</b><span>Survey rows, 2 real years</span></div>
           <div class="stat"><b>10</b><span>Orchestrated DAG tasks</span></div>
@@ -177,24 +101,77 @@
             <text class="fs-detail" x="700" y="132" text-anchor="middle">now blocks, 2 tests</text>
           </svg>
         </div>
-        <p style="font-size:0.9rem; color:var(--ink-faint); margin-top:4px;">Out of six failure injections I ran by hand against the real stack, one actually got through before this fix existed. The other five (including a killed loader, a killed database, a failed downstream test, two overlapping publishes) all held.</p>
-
-        <h4 style="margin:28px 0 4px; font-size:0.95rem;">The AI on-call agent</h4>
-        <p>When a run fails, a LangGraph agent reads the logs, the data-quality results and the release history, then names the cause and quotes the exact log lines behind it. If a quote isn't really in the evidence, the diagnosis is rejected. Fixed rules, not the model, decide what may happen next: a bad-data failure can never be retried, and any change to the pipeline waits for a person to approve it.</p>
-        <p>Logs can carry hidden instructions, so I fine-tuned a multilingual DistilBERT model to screen them before the agent reads anything. On pipeline logs with wording it had never seen it scores F1 0.90, against 0.40 for keyword rules, and it flagged none of 246 real dbt log lines. It is weaker on long jailbreak prompts (0.69), and the repo says so.</p>
         <div class="stat-row">
-          <div class="stat"><b>106</b><span>Agent tests, safety rules checked against broken versions</span></div>
-          <div class="stat"><b>22 + 6</b><span>Test incidents and out-of-scope requests</span></div>
-          <div class="stat"><b>0.90 vs 0.40</b><span>F1 on unseen pipeline logs, fine-tuned guard vs keyword rules</span></div>
+          <div class="stat"><b>115</b><span>Agent tests</span></div>
+          <div class="stat"><b>0.90 vs 0.40</b><span>F1 on unseen logs: my fine-tuned guard vs keyword rules</span></div>
           <div class="stat"><b>0 / 246</b><span>Real log lines wrongly flagged</span></div>
         </div>
-        <p style="font-size:0.9rem; color:var(--ink-faint); margin-top:4px;">What testing caught: a fooled model could relabel a bad-data failure as a harmless one and unlock a retry. The agent now checks the data results itself before any retry is allowed. The full run with a live Gemini model is still open, so I don't quote an accuracy figure for it.</p>
-
+        <p style="font-size:0.92rem; color:var(--ink-faint); margin-top:4px;"><strong>Best catch:</strong> a planted log line could trick the model into renaming a data failure as a harmless crash, which allowed a retry. The rule no longer trusts the model's label. Accuracy with a live model isn't measured yet.</p>
 
         <div class="card-links">
           <a href="https://github.com/swagatskalita092/Stack_Overflow_Pipeline" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://swagatskalita092.github.io/Stack_Overflow_Pipeline/site/" target="_blank" rel="noopener">Live dashboard ↗</a>
           <a href="https://doi.org/10.5281/zenodo.24428050" target="_blank" rel="noopener">Zenodo DOI ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" id="groundedask" style="padding:40px; margin-bottom:28px;">
+        <div class="tag-row">
+          <span class="tag accent">AI search</span>
+          <span class="tag">pgvector · PostgreSQL · FastAPI · Gemini</span>
+        </div>
+        <h3 style="font-size:1.6rem;">GroundedAsk</h3>
+        <div class="role">Question answering over your own documents</div>
+        <p>A RAG tool where every claim has to bring a quote. Plain code checks that the quote is really in the document and removes claims that fail. If the documents only cover half the question, it answers that half and names the rest.</p>
+        <div class="stat-row">
+          <div class="stat"><b>84%</b><span>Relevant documents found in the top 10, vs 65% for keyword search</span></div>
+          <div class="stat"><b>5,183</b><span>Research abstracts in the search test, 300 questions</span></div>
+          <div class="stat"><b>63</b><span>Tests, run on every push</span></div>
+        </div>
+        <p style="font-size:0.92rem; color:var(--ink-faint); margin-top:4px;"><strong>Best catch:</strong> a small set of documents stored next to a large one got zero search results, with no error. A test now shows the bug and the fix side by side. I also tried hybrid search and a reranker. They made results worse, so I left them out.</p>
+        <div class="card-links">
+          <a href="https://github.com/swagatskalita092/grounded-ask" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" id="flashbuy" style="padding:40px; margin-bottom:28px;">
+        <div class="tag-row">
+          <span class="tag accent">Chaos-tested</span>
+          <span class="tag">FastAPI · PostgreSQL · Redis · RabbitMQ · Docker · Locust</span>
+        </div>
+        <h3 style="font-size:1.6rem;">FlashBuy</h3>
+        <div class="role">Flash-sale checkout backend</div>
+        <p>A checkout for limited stock. A Redis waiting room lets buyers in at a steady rate, PostgreSQL locks the stock row, and a repeated click can't buy twice. Confirmed orders reach a separate service through RabbitMQ, even if a process crashes on the way.</p>
+        <div class="stat-row">
+          <div class="stat"><b>500 / 500</b><span>Checkouts, zero oversold</span></div>
+          <div class="stat"><b>p50 150ms / p99 1.2s</b><span>500 Locust users, 3 replicas</span></div>
+          <div class="stat"><b>53</b><span>Tests on every push/PR (CI)</span></div>
+          <div class="stat"><b>4</b><span>Bugs found & fixed in outbox chaos tests</span></div>
+        </div>
+        <h4 style="margin:20px 0 4px; font-size:0.95rem;">What actually broke, and what caught it</h4>
+        <div class="failure-seq">
+          <svg viewBox="0 0 760 170" role="img" aria-label="Failure sequence: connection pool exhausted under load, caught by requests failing with raw 500 errors, fixed by resizing the pool and returning a proper 503 on transient errors, verified by a regression test.">
+            <line class="fs-line" x1="120" y1="60" x2="330" y2="60"/>
+            <line class="fs-line" x1="450" y1="60" x2="650" y2="60"/>
+            <circle class="fs-node fail" cx="70" cy="60" r="34"/>
+            <circle class="fs-node catch" cx="390" cy="60" r="34"/>
+            <circle class="fs-node fix" cx="700" cy="60" r="34"/>
+            <text class="fs-label" x="70" y="65" text-anchor="middle">FAIL</text>
+            <text class="fs-label" x="390" y="65" text-anchor="middle">CAUGHT</text>
+            <text class="fs-label" x="700" y="65" text-anchor="middle">FIXED</text>
+            <text class="fs-detail" x="70" y="118" text-anchor="middle">Connection pool</text>
+            <text class="fs-detail" x="70" y="132" text-anchor="middle">exhausted under load</text>
+            <text class="fs-detail" x="390" y="118" text-anchor="middle">Requests failed with</text>
+            <text class="fs-detail" x="390" y="132" text-anchor="middle">raw 500 errors</text>
+            <text class="fs-detail" x="700" y="118" text-anchor="middle">Pool resized, proper</text>
+            <text class="fs-detail" x="700" y="132" text-anchor="middle">503 on transient errors</text>
+          </svg>
+        </div>
+        <p style="font-size:0.92rem; color:var(--ink-faint); margin-top:4px;"><strong>Best catch:</strong> a reader noticed that I only tested servers that die, never ones that freeze. A frozen leader could wake up and act twice. It now carries a number that gets refused once a new leader takes over.</p>
+
+        <div class="card-links">
+          <a href="https://github.com/swagatskalita092/flashbuy" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://doi.org/10.5281/zenodo.24279725" target="_blank" rel="noopener">Zenodo DOI ↗</a>
         </div>
       </article>
 
@@ -205,7 +182,7 @@
         </div>
         <h3 style="font-size:1.6rem;">Fullproof Project Toolkit</h3>
         <div class="role">Public methodology, skills &amp; agent, v1.1.1, DOI-archived</div>
-        <p>This is the actual phase-by-phase method behind the three projects above, written down so anyone can follow it: pick an idea, name the risks, make provisional design decisions, build in verified phases, test adversarially, verify independently, and document honestly, bugs included. It ships as nine docs, fifteen importable Claude skills, an idea bank, and six worked examples, with a CI check that runs on every push. The newest skill, Fullproof Autopilot, runs the whole method as an agent: it asks a few questions, researches and picks an idea, builds it, attacks it with deliberately broken versions, has a separate agent audit the result, and writes the docs, stopping for a person at three checkpoints. Two finished projects built with it, OpsGate and Leaseward, are in the repo with their tests.</p>
+        <p>A set of Claude skills for building projects that hold up under questioning. Its agent picks an idea, builds it, attacks it with broken versions, has a second agent audit it and writes the docs. A person approves three times along the way.</p>
         <div class="stat-row">
           <div class="stat"><b>15</b><span>Importable Claude skills</span></div>
           <div class="stat"><b>2</b><span>Finished projects built with the agent</span></div>
@@ -225,7 +202,7 @@
         </div>
         <h3 style="font-size:1.6rem;">NFL Big Data Bowl 2027</h3>
         <div class="role">Kaggle analytics competition · Open Track · submission open until Jan 2027</div>
-        <p>An entry in Kaggle's NFL Big Data Bowl 2027, asking a narrow, falsifiable question: once you already know a player's weight, do NFL Combine measurements like top speed add any real signal for predicting in-game movement, or does weight alone already explain most of it? The analysis is built around holdout-tested comparisons and bootstrap resampling rather than a single headline number, and the writeup has already gone through two rounds of outside review. This one's still moving: the notebook is being re-run and the submission revised before the competition's own deadline, so I'm linking it here without quoting specific results that are still in flux.</p>
+        <p>Do NFL Combine measurements like top speed say anything about a player's movement that his weight doesn't already tell you? The entry can still change until the deadline, so I don't quote results yet.</p>
         <div class="card-links">
           <a href="https://github.com/swagatskalita092/combine-tracking-to-nfl-play" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://www.kaggle.com/code/swagatskalita/combine-tracking-to-nfl-play" target="_blank" rel="noopener">Kaggle notebook ↗</a>
