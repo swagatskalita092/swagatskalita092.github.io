@@ -73,9 +73,10 @@
           <span class="tag accent">Data + AI agent</span>
           <span class="tag">Python · Airflow · dbt · PostgreSQL · LangGraph · Gemini · PyTorch</span>
         </div>
-        <h3 style="font-size:1.6rem;">AI On-Call Agent for a data pipeline</h3>
-        <div class="role">Stack Overflow survey pipeline · 154,621 real answers</div>
-        <p>An Airflow and dbt pipeline that publishes only data that passed its checks. When a run fails, a LangGraph agent reads the logs, names the cause and quotes the proof. Plain code checks the proposal, and nothing changes until a person approves.</p>
+        <h3 style="font-size:1.6rem;">Stack Overflow Pipeline with AI On-Call Agent</h3>
+        <div class="role">One project in two parts: the pipeline, and the agent that watches it</div>
+        <p><strong>The pipeline:</strong> Airflow and dbt process 154,621 real Stack Overflow survey answers, and only data that passed its checks is published.</p>
+        <p><strong>The agent:</strong> when a run fails, a LangGraph agent reads the logs, names the cause and quotes the proof. Plain code checks the proposal, and nothing changes until a person approves.</p>
         <div class="stat-row">
           <div class="stat"><b>154,621</b><span>Survey rows, 2 real years</span></div>
           <div class="stat"><b>10</b><span>Orchestrated DAG tasks</span></div>
