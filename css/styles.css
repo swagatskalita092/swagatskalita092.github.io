@@ -42,7 +42,7 @@ p { margin: 0; }
 .menu { display: none; background: none; border: 2px solid #fff; border-radius: 6px; color: #fff; font: 650 1rem Atkinson, sans-serif; min-height: 44px; padding: 0 14px; }
 
 /* Home: the court */
-.hero { position: relative; isolation: isolate; background: var(--court); color: #fff; padding: 0 var(--gutter); overflow: hidden; }
+.hero { position: relative; isolation: isolate; background: var(--court); color: #fff; padding: 0 var(--gutter) 14px; overflow: hidden; }
 .hero canvas, .top canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 32px; align-items: end; min-height: min(560px, 68vh); }
 .hero-text { align-self: center; padding: 56px 0 40px; }
@@ -54,15 +54,6 @@ p { margin: 0; }
 .btn:hover { background: #fff; color: var(--court-deep); }
 .btn.main { background: var(--ball); border-color: var(--ball); color: var(--ink); }
 .btn.main:hover { background: #fff; border-color: #fff; }
-.net { position: relative; border-top: 3px solid #fff; padding: 16px 0 22px; display: grid; gap: 14px; }
-.servers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.servers button { font: 700 1rem Atkinson, sans-serif; color: #fff; background: var(--court-deep); border: 2px solid #fff; border-radius: 6px; min-height: 52px; padding: 6px 10px; cursor: pointer; transition: background .2s, transform .1s; }
-.servers button:hover { background: #12307f; }
-.servers button.hit { transform: translateY(2px); }
-.servers button.down { background: transparent; border-style: dashed; color: #dbe4ff; }
-.net-note { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; justify-content: space-between; font-size: 1rem; }
-.net-note b { font-variant-numeric: tabular-nums; }
-.net-note button { background: none; border: 0; color: #fff; font: 650 1rem Atkinson, sans-serif; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; cursor: pointer; padding: 0; }
 
 /* Other pages: a short strip of the same court */
 .top { position: relative; isolation: isolate; background: var(--court); color: #fff; padding: 56px var(--gutter) 64px; overflow: hidden; }
@@ -147,7 +138,8 @@ h2.big { font-size: clamp(2rem, 4.2vw, 3.1rem); margin-bottom: 36px; }
 footer { background: var(--ink); color: #fff; padding: clamp(48px, 6vw, 80px) var(--gutter) 36px; }
 footer h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
 footer .actions { margin: 26px 0 48px; }
-footer small { font-size: 1rem; color: #b9c3d9; }
+footer small, #pause { font-size: 1rem; color: #b9c3d9; }
+#pause { background: none; border: 0; padding: 0; margin-left: 20px; min-height: 44px; font-family: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 @media (max-width: 1100px) { .hero-photo img { width: 100%; margin-inline: 0; } }
 @media (max-width: 820px) {
@@ -165,7 +157,6 @@ footer small { font-size: 1rem; color: #b9c3d9; }
 }
 @media (max-width: 560px) {
   .steps { grid-template-columns: minmax(0, 1fr); }
-  .servers { gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-@media print { .nav, canvas, .net, .actions { display: none; } }
+@media print { .nav, canvas, #pause, .actions { display: none; } }
