@@ -3,283 +3,206 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Swagat Kalita · AI Software Engineer</title>
-  <meta name="description" content="Swagat Kalita, AI software engineer. ClearScan, the Stack Overflow Pipeline with an AI on-call agent, GroundedAsk, FlashBuy and the Fullproof Toolkit.">
+  <title>Swagat Kalita, AI software engineer</title>
+  <meta name="description" content="AI features on backends that hold up: ClearScan, the Stack Overflow Pipeline with an AI on-call agent, GroundedAsk, FlashBuy and the Fullproof Toolkit.">
+  <meta name="theme-color" content="#2250c8">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Swagat Kalita · AI Software Engineer">
-  <meta property="og:description" content="Swagat Kalita, AI software engineer. ClearScan, the Stack Overflow Pipeline with an AI on-call agent, GroundedAsk, FlashBuy and the Fullproof Toolkit.">
+  <meta property="og:title" content="Swagat Kalita, AI software engineer">
+  <meta property="og:description" content="AI features on backends that hold up: ClearScan, the Stack Overflow Pipeline with an AI on-call agent, GroundedAsk, FlashBuy and the Fullproof Toolkit.">
   <meta property="og:url" content="https://swagatskalita092.github.io/">
   <meta property="og:image" content="https://swagatskalita092.github.io/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Swagat Kalita · AI Software Engineer">
-  <meta name="twitter:description" content="Swagat Kalita, AI software engineer. ClearScan, the Stack Overflow Pipeline with an AI on-call agent, GroundedAsk, FlashBuy and the Fullproof Toolkit.">
-  <meta name="twitter:image" content="https://swagatskalita092.github.io/assets/og-image.jpg">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <nav class="site-nav">
-    <div class="wrap nav-row">
-      <a href="index.html" class="brand">Swagat</a>
-      <ul class="nav-links">
-        <li><a href="work.html">Work</a></li>
-        <li><a href="index.html#education">Education</a></li>
-        <li><a href="index.html#publications">Publications</a></li>
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#beyond">Beyond</a></li>
-        <li><a href="cv.html">CV</a></li>
-        <li><a href="about.html#contact">Contact</a></li>
-      </ul>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html">Swagat Kalita</a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+  <ul>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="cv.html">CV</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
 
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-photo">
-        <img src="assets/portrait.webp" alt="Swagat Kalita">
-      </div>
-      <div class="hero-text">
-        <p class="hero-eyebrow">Hello, I'm Swagat.</p>
-        <h1 class="hero-title">AI software engineer.</h1>
-        <p class="hero-sub">AI features on backends that hold up.</p>
-        <p class="hero-meta">M.Sc. student · Germany / EU job search</p>
-        <div class="hero-links">
-          <a href="#work" class="primary">Selected work ↓</a>
-          <a href="assets/Swagat_Kalita_CV.pdf" class="secondary" download>View CV ↗</a>
-          <a href="https://github.com/swagatskalita092" target="_blank" rel="noopener" class="secondary">GitHub ↗</a>
-        </div>
+<header class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1>AI software engineer</h1>
+      <p class="lead">I'm Swagat. I build AI features on solid backends, then try to break both.</p>
+      <div class="actions">
+        <a class="btn main" href="#work">See my projects</a>
+        <a class="btn" href="assets/Swagat_Kalita_CV.pdf" download>Download CV</a>
+        <a class="btn" href="https://github.com/swagatskalita092" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-  </header>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-eyebrow">01 / Selected work</span>
-        <h2>What I've built.</h2>
-      </div>
-
-      <div class="evidence-list">
-
-        <article class="evidence-project reveal">
-          <div class="ep-main">
-            <span class="ep-num">01 / AI + Product</span>
-            <h3>ClearScan</h3>
-            <p class="ep-sub">A resume scanner with real users.</p>
-            <p class="ep-desc">It scores a resume against a job ad and shows why. Claude writes cover letters, guarded by 113 rules and checks against invented facts. Updates have stopped, but ClearScan will remain online.</p>
-            <p class="ep-tags">FastAPI · React · PostgreSQL · Claude API</p>
-            <a href="work.html#clearscan" class="ep-link">See how it works ↗</a>
-          </div>
-          <aside class="ep-evidence">
-            <span class="ep-evidence-label">Real product</span>
-            <ul>
-              <li>120+ users</li>
-              <li>1000+ scans</li>
-              <li>551 tests</li>
-            </ul>
-          </aside>
-        </article>
-
-        <article class="evidence-project reveal">
-          <div class="ep-main">
-            <span class="ep-num">02 / Data + AI agent</span>
-            <h3>Stack Overflow Pipeline with AI On-Call Agent</h3>
-            <p class="ep-sub">A data pipeline, and an AI agent that finds out why it failed.</p>
-            <p class="ep-desc">It turns 154K+ real survey answers into a dashboard and publishes only data that passed its checks. When a run fails, the agent reads the logs, names the cause, quotes the proof and waits for a person.</p>
-            <p class="ep-tags">LangGraph · Gemini · PyTorch · Airflow · dbt</p>
-            <a href="work.html#sopipeline" class="ep-link">See how it works ↗</a>
-          </div>
-          <aside class="ep-evidence">
-            <span class="ep-evidence-label">AI safety</span>
-            <ul>
-              <li>Right cause in 22 of 22 test incidents</li>
-              <li>Can't act without approval</li>
-              <li>132 agent tests</li>
-            </ul>
-          </aside>
-        </article>
-
-        <article class="evidence-project reveal">
-          <div class="ep-main">
-            <span class="ep-num">03 / AI search</span>
-            <h3>GroundedAsk</h3>
-            <p class="ep-sub">Answers only from your documents.</p>
-            <p class="ep-desc">A RAG tool where every claim needs a real quote. If the documents don't cover something, it says so.</p>
-            <p class="ep-tags">pgvector · PostgreSQL · FastAPI · Gemini</p>
-            <a href="work.html#groundedask" class="ep-link">See how it works ↗</a>
-          </div>
-          <aside class="ep-evidence">
-            <span class="ep-evidence-label">Measured search</span>
-            <ul>
-              <li>Right document in the top 10: 84%</li>
-              <li>Keyword search: 65%</li>
-              <li>Tested on 5,183 documents</li>
-            </ul>
-          </aside>
-        </article>
-
-        <article class="evidence-project reveal">
-          <div class="ep-main">
-            <span class="ep-num">04 / Backend</span>
-            <h3>FlashBuy</h3>
-            <p class="ep-sub">A checkout that never oversells.</p>
-            <p class="ep-desc">500 people, 500 items, three servers. Then I killed its own services to see what would break.</p>
-            <p class="ep-tags">FastAPI · PostgreSQL · Redis · RabbitMQ</p>
-            <a href="work.html#flashbuy" class="ep-link">See how it works ↗</a>
-          </div>
-          <aside class="ep-evidence">
-            <span class="ep-evidence-label">Tested by breaking it</span>
-            <ul>
-              <li>500 of 500 sold, none oversold</li>
-              <li>99% of checkouts under 1.2 s</li>
-              <li>4 bugs found and fixed</li>
-            </ul>
-          </aside>
-        </article>
-
-        <article class="evidence-project reveal">
-          <div class="ep-main">
-            <span class="ep-num">05 / AI tooling</span>
-            <h3>Fullproof Toolkit</h3>
-            <p class="ep-sub">A Claude agent that builds projects, then attacks them.</p>
-            <p class="ep-desc">It picks an idea, builds it, tests it against broken versions and writes the docs. A person approves three times.</p>
-            <p class="ep-tags">15 Claude skills · Python · open source</p>
-            <a href="work.html#fullproof" class="ep-link">See how it works ↗</a>
-          </div>
-          <aside class="ep-evidence">
-            <span class="ep-evidence-label">Open source</span>
-            <ul>
-              <li>15 skills</li>
-              <li>2 projects built by it</li>
-              <li>v1.1.1</li>
-            </ul>
-          </aside>
-        </article>
-
-      </div>
+    <div class="hero-photo"><img src="assets/portrait.webp" alt="Swagat Kalita" width="900" height="1232"></div>
+  </div>
+  <div class="net">
+    <div class="servers">
+      <button type="button" aria-pressed="false">Server 1</button>
+      <button type="button" aria-pressed="false">Server 2</button>
+      <button type="button" aria-pressed="false">Server 3</button>
     </div>
-  </section>
-
-  <section class="alt-bg" id="education">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-eyebrow">02 / Education</span>
-        <h2>Education.</h2>
-      </div>
-
-      <div class="exp-list reveal">
-        <div class="exp-item">
-          <div class="exp-role">M.Sc. Informatik</div>
-          <div class="exp-org"><span>University of Passau</span><span>2024 – Expected 2027</span></div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-role">B.Tech, Computer Science and Engineering</div>
-          <div class="exp-org"><span>SRM Institute of Science and Technology</span><span>2020 – 2024</span></div>
-        </div>
-      </div>
+    <div class="net-note">
+      <span id="say" role="status">Each ball is a request. Click a server to knock it out.</span>
+      <span><b id="served">0</b> served in this toy model of <a href="work.html#flashbuy">FlashBuy</a></span>
+      <button type="button" id="pause">Pause</button>
     </div>
-  </section>
+  </div>
+</header>
 
-  <section id="publications">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-eyebrow">03 / Publications</span>
-        <h2>Publications.</h2>
-      </div>
-
-      <div class="exp-list reveal">
-        <div class="exp-item">
-          <div class="exp-role">Generative Adversarial Network Art Generator for Sculpture Analysis</div>
-          <div class="exp-org"><span>IEEE IC3IoT 2024, with Parag Mahajan, Sharanya Selvaraj</span><span>Apr 2024</span></div>
-          <ul>
-            <li><a href="https://doi.org/10.1109/IC3IoT60841.2024.10550289" target="_blank" rel="noopener">DOI: 10.1109/IC3IoT60841.2024.10550289 ↗</a> · <a href="https://www.researchgate.net/publication/381359629_Generative_Adversarial_Network_Art_Generator_for_Sculpture_Analysis" target="_blank" rel="noopener">ResearchGate ↗</a></li>
-          </ul>
-        </div>
-      </div>
+<section class="band" id="work">
+  <h2 class="big">What I've built</h2>
+  <div class="rows">
+  <article class="row">
+    <div>
+      <h3><a href="work.html#clearscan">ClearScan</a></h3>
+      <p>A resume scanner with real users. It scores a resume against a job ad and shows why. Claude writes cover letters, guarded by 113 rules and checks against invented facts. Updates have stopped, but ClearScan will remain online.</p>
+      <p class="tech">FastAPI, React, PostgreSQL, Claude API</p>
+      <a class="link" href="work.html#clearscan">See how it works</a>
     </div>
-  </section>
-
-  <section class="alt-bg" id="experience">
-    <div class="wrap">
-      <div class="section-head-row reveal">
-        <div class="section-head" style="margin-bottom:0;">
-          <span class="section-eyebrow">04 / Experience</span>
-          <h2>Experience.</h2>
-        </div>
-        <a href="cv.html" class="section-link">Full CV ↗</a>
-      </div>
-
-      <div class="exp-list reveal">
-        <div class="exp-item">
-          <div class="exp-role">Software Engineer, ClearScan</div>
-          <div class="exp-org"><span>clearscan.fyi: resume-scoring and job-matching platform</span><span>Apr 2026 – Dec 2026</span></div>
-          <ul>
-            <li>Built it with a React frontend, FastAPI backend, Supabase Auth and PostgreSQL with Row Level Security.</li>
-            <li>Deterministic TF-IDF scoring engine, Stripe Checkout with idempotent signed webhooks, 551 tests in CI.</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-role">Data Analyst Intern</div>
-          <div class="exp-org"><span>InfoTech Solution, IT &amp; Telecom System Integrator</span><span>Nov 2023 – Aug 2024</span></div>
-          <ul>
-            <li>Consolidated manual Excel sources into a single SQL-driven reporting layer, cutting KPI prep from 3 hours to under 1.</li>
-            <li>Validated batches of 10K+ records using SQL, Python, Excel and Power BI.</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-role">Software Engineering Intern</div>
-          <div class="exp-org"><span>Trubits (Libresoft Technology Pvt. Ltd.)</span><span>Jul 2023 – Oct 2023</span></div>
-          <ul>
-            <li>Built a prototype internal file management system with Django, PostgreSQL, HTML/CSS/JS: upload, search, sharing.</li>
-            <li>Designed the relational schema and cut average query runtime from 9s to 5s by indexing and restructuring.</li>
-          </ul>
-        </div>
-      </div>
+    <div class="fig">
+      <b>120+</b><span>users</span>
+      <ul><li>1000+ scans</li><li>551 automated tests</li></ul>
     </div>
-  </section>
-
-  <section id="beyond">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-eyebrow">05 / Beyond engineering</span>
-        <h2>Away from the screen.</h2>
-      </div>
-
-      <div class="beyond-grid">
-        <div class="beyond-photo reveal">
-          <img src="assets/tennis.jpg" alt="Tennis ball on a clay court" width="2576" height="1385">
-        </div>
-
-        <div class="reveal reveal-delay-1">
-          <div class="beyond-block">
-            <h3>Tennis</h3>
-            <p>I used to play competitive club tennis here in Germany, and now work as a tennis instructor. I trained for years back home with the North East Tennis Foundation, and I hold five ITF Academy certifications in coaching fundamentals, player psychology, conditioning, and nutrition.</p>
-          </div>
-        </div>
-      </div>
+  </article>
+  <article class="row">
+    <div>
+      <h3><a href="work.html#sopipeline">Stack Overflow Pipeline with AI On-Call Agent</a></h3>
+      <p>A data pipeline, and an AI agent that finds out why it failed. The agent reads the logs, names the cause, quotes the proof and waits for a person to approve the fix.</p>
+      <p class="tech">LangGraph, Gemini, PyTorch, Airflow, dbt, LangSmith</p>
+      <a class="link" href="work.html#sopipeline">See how it works</a>
     </div>
-  </section>
-
-  <footer>
-    <div class="wrap">
-      <div class="footer-cta reveal">
-        <h2>Let's get in touch.</h2>
-        <div class="footer-links">
-          <a href="mailto:swagatsubhashkalita@gmail.com">Email ↗</a>
-          <a href="https://linkedin.com/in/swagat-s-kalita" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/swagatskalita092" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-      <div class="footer-note">© <span data-year></span> Swagat Kalita. Passau, Germany.</div>
+    <div class="fig">
+      <b>22 of 22</b><span>test incidents diagnosed right, with live Gemini</span>
+      <ul><li>Can't act without approval</li><li>132 agent tests</li></ul>
     </div>
-  </footer>
+  </article>
+  <article class="row">
+    <div>
+      <h3><a href="work.html#groundedask">GroundedAsk</a></h3>
+      <p>Answers questions only from your documents. Every claim needs a real quote. If the documents don't cover something, it says so.</p>
+      <p class="tech">pgvector, PostgreSQL, FastAPI, Gemini</p>
+      <a class="link" href="work.html#groundedask">See how it works</a>
+    </div>
+    <div class="fig">
+      <b>84%</b><span>of relevant documents found in the top 10</span>
+      <ul><li>Keyword search finds 65%</li><li>Measured on 5,183 documents</li></ul>
+    </div>
+  </article>
+  <article class="row">
+    <div>
+      <h3><a href="work.html#flashbuy">FlashBuy</a></h3>
+      <p>A flash-sale checkout that never oversells. I sent 500 people after 500 items on three servers, then killed its own services to see what would break.</p>
+      <p class="tech">FastAPI, PostgreSQL, Redis, RabbitMQ</p>
+      <a class="link" href="work.html#flashbuy">See how it works</a>
+    </div>
+    <div class="fig">
+      <b>500 of 500</b><span>sold, none oversold</span>
+      <ul><li>99% of checkouts under 1.2 s</li><li>4 bugs found and fixed</li></ul>
+    </div>
+  </article>
+  <article class="row">
+    <div>
+      <h3><a href="work.html#fullproof">Fullproof Toolkit</a></h3>
+      <p>Open-source Claude skills for building projects that hold up. One of them is an agent that picks an idea, builds it, attacks it and writes the docs. A person approves three times.</p>
+      <p class="tech">Claude skills, Python</p>
+      <a class="link" href="work.html#fullproof">See how it works</a>
+    </div>
+    <div class="fig">
+      <b>15</b><span>Claude skills, free to use</span>
+      <ul><li>14 stars and 4 forks on GitHub</li><li>2 projects built by its agent</li></ul>
+    </div>
+  </article>
+  </div>
+</section>
 
-  <script src="js/main.js"></script>
+<section class="band tint" id="experience">
+  <div class="head">
+    <h2 class="big">Experience</h2>
+    <a class="link" href="cv.html">Full CV</a>
+  </div>
+  <div class="facts">
+  <div class="fact">
+    <div class="when">Apr to Dec 2026</div>
+    <div>
+      <h3>Software Engineer (Independent Product)</h3>
+      <p class="where">ClearScan</p>
+      <ul><li>Built it with FastAPI, React, PostgreSQL with Row Level Security, and Stripe webhooks.</li><li>The score comes from fixed rules, so the same resume always gets the same number.</li></ul>
+    </div>
+  </div>
+  <div class="fact">
+    <div class="when">Nov 2023 to Aug 2024</div>
+    <div>
+      <h3>Data Analyst Intern</h3>
+      <p class="where">InfoTech Solution, Guwahati</p>
+      <ul><li>Turned 5+ Excel sources into one SQL reporting layer. Report prep went from 3 hours to under 1.</li></ul>
+    </div>
+  </div>
+  <div class="fact">
+    <div class="when">Jul to Oct 2023</div>
+    <div>
+      <h3>Software Engineering Intern</h3>
+      <p class="where">Trubits, remote</p>
+      <ul><li>Built the prototype of an internal file manager in Django and PostgreSQL.</li><li>Cut average query time from 9 s to 5 s with indexes and a better schema.</li></ul>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <h2 class="big">Education and research</h2>
+  <div class="facts">
+  <div class="fact">
+    <div class="when">2024 to 2027 (expected)</div>
+    <div>
+      <h3>M.Sc. Informatik</h3>
+      <p class="where">University of Passau</p>
+    </div>
+  </div>
+  <div class="fact">
+    <div class="when">2020 to 2024</div>
+    <div>
+      <h3>B.Tech Computer Science and Engineering</h3>
+      <p class="where">SRM Institute of Science and Technology</p>
+    </div>
+  </div>
+  <div class="fact">
+    <div class="when">Apr 2024</div>
+    <div>
+      <h3>Generative Adversarial Network Art Generator for Sculpture Analysis</h3>
+      <p class="where">IEEE IC3IoT 2024, with Parag Mahajan and Sharanya Selvaraj. <a class="link" href="https://doi.org/10.1109/IC3IoT60841.2024.10550289" target="_blank" rel="noopener">Read the paper</a></p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="tennis" id="beyond">
+  <img src="assets/tennis.jpg" alt="Tennis ball on a clay court" width="2576" height="1385" loading="lazy">
+  <div>
+    <h2 class="big" style="margin:0">Why the tennis balls?</h2>
+    <p>I played competitive club tennis here in Germany and now work as a tennis instructor. I trained for years with the North East Tennis Foundation and hold five ITF Academy certifications.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Let's talk.</h2>
+  <div class="actions">
+    <a class="btn main" href="mailto:swagatsubhashkalita@gmail.com">Email me</a>
+    <a class="btn" href="https://linkedin.com/in/swagat-s-kalita" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/swagatskalita092" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <small>© <span data-year>2026</span> Swagat Kalita, Passau, Germany</small>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>

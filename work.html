@@ -3,229 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work · Swagat Kalita</title>
-  <meta name="description" content="Four real, adversarially-tested projects: ClearScan, FlashBuy, the Stack Overflow Pipeline, and the Fullproof Project Toolkit.">
+  <title>Work by Swagat Kalita</title>
+  <meta name="description" content="Five projects: what each one does, the numbers, and what broke.">
+  <meta name="theme-color" content="#2250c8">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Work · Swagat Kalita">
-  <meta property="og:description" content="Four real, adversarially-tested projects: ClearScan, FlashBuy, the Stack Overflow Pipeline, and the Fullproof Project Toolkit.">
+  <meta property="og:title" content="Work by Swagat Kalita">
+  <meta property="og:description" content="Five projects: what each one does, the numbers, and what broke.">
   <meta property="og:url" content="https://swagatskalita092.github.io/work.html">
   <meta property="og:image" content="https://swagatskalita092.github.io/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Work · Swagat Kalita">
-  <meta name="twitter:description" content="Four real, adversarially-tested projects: ClearScan, FlashBuy, the Stack Overflow Pipeline, and the Fullproof Project Toolkit.">
-  <meta name="twitter:image" content="https://swagatskalita092.github.io/assets/og-image.jpg">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <nav class="site-nav">
-    <div class="wrap nav-row">
-      <a href="index.html" class="brand">Swagat</a>
-      <ul class="nav-links">
-        <li><a href="work.html" aria-current="page">Work</a></li>
-        <li><a href="index.html#education">Education</a></li>
-        <li><a href="index.html#publications">Publications</a></li>
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#beyond">Beyond</a></li>
-        <li><a href="cv.html">CV</a></li>
-        <li><a href="about.html#contact">Contact</a></li>
-      </ul>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html">Swagat Kalita</a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+  <ul>
+    <li><a href="work.html" aria-current=page>Work</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="cv.html">CV</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
 
-  <div class="page-hero wrap">
-    <h1>Work</h1>
-    <p>Five projects. For each one: what it does, the numbers, and what broke.</p>
+<header class="top">
+  <canvas aria-hidden="true"></canvas>
+  <h1>Work</h1>
+  <p>What each project does, the numbers, and what broke.</p>
+</header>
+
+<section class="case" id="clearscan">
+  <h2>ClearScan</h2>
+  <p class="kind">Software Engineer (Independent Product), Apr to Dec 2026. FastAPI, React, Supabase, Stripe</p>
+  <div class="body">
+    <div>
+      <p>It scores a resume against one job ad and shows the reasons. The score comes from fixed rules, so the same resume always gets the same number. Claude only writes cover letters and bullet rewrites. Updates have stopped, but ClearScan will remain online.</p>
+      <div class="go"><a class="link" href="https://clearscan.fyi" target="_blank" rel="noopener">Live site</a> <a class="link" href="https://github.com/swagatskalita092/clearscan-engineering" target="_blank" rel="noopener">Engineering write-up</a> <a class="link" href="https://doi.org/10.5281/zenodo.24084738" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+    <dl class="stats"><div><dt>users</dt><dd>120+</dd></div><div><dt>scans</dt><dd>1000+</dd></div><div><dt>automated tests: 469 backend, 82 frontend</dt><dd>551</dd></div><div><dt>guardrails on the AI: 106 prompt rules, 7 automatic checks</dt><dd>113</dd></div></dl>
   </div>
+  <p class="catch"><strong>What I removed:</strong> a second AI model that checked the first one. It caught only about half of eight known false claims, so I replaced it with faster checks in plain code.</p>
+</section>
 
-  <section style="padding-top:24px;">
-    <div class="wrap">
-
-      <article class="project-card reveal" id="clearscan" style="padding:40px; margin-bottom:28px;">
-        <div class="tag-row">
-          <span class="tag accent">Real product</span>
-          <span class="tag">FastAPI · React · Supabase · Stripe</span>
-        </div>
-        <h3 style="font-size:1.6rem;">ClearScan</h3>
-        <div class="role">Software Engineer · clearscan.fyi · Apr 2026 – Dec 2026</div>
-        <p>A resume scanner that scores a resume against one job ad and shows the reasons. The score comes from fixed rules, so the same resume always gets the same number. Claude only writes cover letters and bullet rewrites, guarded by 113 rules and checks against invented facts. Updates have stopped, but ClearScan will remain online.</p>
-        <div class="stat-row">
-          <div class="stat"><b>1000+</b><span>Scans run</span></div>
-          <div class="stat"><b>120+</b><span>Users</span></div>
-          <div class="stat"><b>551</b><span>Automated tests (469 backend, 82 frontend)</span></div>
-          <div class="stat"><b>113</b><span>AI guardrails (106 prompt rules, 7 automated checks)</span></div>
-          <div class="stat"><b>580+</b><span>Commits on main</span></div>
-        </div>
-        <p style="font-size:0.92rem; color:var(--ink-faint);"><strong>What I removed:</strong> a second AI model that checked the first one. It caught only about half of eight known false claims, so I replaced it with faster checks in plain code.</p>
-        <div class="card-links">
-          <a href="https://clearscan.fyi" target="_blank" rel="noopener">Live site ↗</a>
-          <a href="https://github.com/swagatskalita092/clearscan-engineering" target="_blank" rel="noopener">Engineering dossier ↗</a>
-          <a href="https://doi.org/10.5281/zenodo.24084738" target="_blank" rel="noopener">Zenodo DOI ↗</a>
-        </div>
-      </article>
-
-      <article class="project-card reveal" id="sopipeline" style="padding:40px; margin-bottom:28px;">
-        <div class="tag-row">
-          <span class="tag accent">Data + AI agent</span>
-          <span class="tag">Python · Airflow · dbt · PostgreSQL · LangGraph · Gemini · PyTorch</span>
-        </div>
-        <h3 style="font-size:1.6rem;">Stack Overflow Pipeline with AI On-Call Agent</h3>
-        <div class="role">One project in two parts: the pipeline, and the agent that watches it</div>
-        <p><strong>The pipeline:</strong> Airflow and dbt process 154,621 real Stack Overflow survey answers, and only data that passed its checks is published.</p>
-        <p><strong>The agent:</strong> when a run fails, a LangGraph agent reads the logs, names the cause and quotes the proof. Plain code checks the proposal, and nothing changes until a person approves.</p>
-        <div class="stat-row">
-          <div class="stat"><b>154,621</b><span>Survey rows, 2 real years</span></div>
-          <div class="stat"><b>10</b><span>Orchestrated DAG tasks</span></div>
-          <div class="stat"><b>7</b><span>Data-quality checks (4 block the run)</span></div>
-        </div>
-
-        <h4 style="margin:20px 0 4px; font-size:0.95rem;">What actually broke, and what caught it</h4>
-        <div class="failure-seq">
-          <svg viewBox="0 0 760 170" role="img" aria-label="Failure sequence: a truncated source file was silently published, caught by a hand-run failure injection, fixed by a new row count drop data quality check that now blocks publication and keeps the previous release live.">
-            <line class="fs-line" x1="120" y1="60" x2="330" y2="60"/>
-            <line class="fs-line" x1="450" y1="60" x2="650" y2="60"/>
-            <circle class="fs-node fail" cx="70" cy="60" r="34"/>
-            <circle class="fs-node catch" cx="390" cy="60" r="34"/>
-            <circle class="fs-node fix" cx="700" cy="60" r="34"/>
-            <text class="fs-label" x="70" y="65" text-anchor="middle">FAIL</text>
-            <text class="fs-label" x="390" y="65" text-anchor="middle">CAUGHT</text>
-            <text class="fs-label" x="700" y="65" text-anchor="middle">FIXED</text>
-            <text class="fs-detail" x="70" y="118" text-anchor="middle">Truncated CSV</text>
-            <text class="fs-detail" x="70" y="132" text-anchor="middle">silently published</text>
-            <text class="fs-detail" x="390" y="118" text-anchor="middle">Found via a hand-run</text>
-            <text class="fs-detail" x="390" y="132" text-anchor="middle">failure injection</text>
-            <text class="fs-detail" x="700" y="118" text-anchor="middle">row_count_drop check</text>
-            <text class="fs-detail" x="700" y="132" text-anchor="middle">now blocks, 2 tests</text>
-          </svg>
-        </div>
-        <div class="stat-row">
-          <div class="stat"><b>22 / 22</b><span>Right cause with live Gemini, on my own test incidents</span></div>
-          <div class="stat"><b>132</b><span>Agent tests</span></div>
-          <div class="stat"><b>0.90 vs 0.40</b><span>F1 on unseen logs: my fine-tuned guard vs keyword rules</span></div>
-          <div class="stat"><b>0 / 246</b><span>Real log lines wrongly flagged</span></div>
-        </div>
-        <p style="font-size:0.92rem; color:var(--ink-faint); margin-top:4px;"><strong>Best catch:</strong> a planted log line could trick the model into renaming a data failure as a harmless crash, which allowed a retry. The rule no longer trusts the model's label. The incident set is small and I wrote it, so 22 of 22 is a good sign, not a guarantee.</p>
-
-        <div class="card-links">
-          <a href="https://github.com/swagatskalita092/Stack_Overflow_Pipeline" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://swagatskalita092.github.io/Stack_Overflow_Pipeline/site/" target="_blank" rel="noopener">Live dashboard ↗</a>
-          <a href="https://doi.org/10.5281/zenodo.24428050" target="_blank" rel="noopener">Zenodo DOI ↗</a>
-        </div>
-      </article>
-
-      <article class="project-card reveal" id="groundedask" style="padding:40px; margin-bottom:28px;">
-        <div class="tag-row">
-          <span class="tag accent">AI search</span>
-          <span class="tag">pgvector · PostgreSQL · FastAPI · Gemini</span>
-        </div>
-        <h3 style="font-size:1.6rem;">GroundedAsk</h3>
-        <div class="role">Question answering over your own documents</div>
-        <p>A RAG tool where every claim has to bring a quote. Plain code checks that the quote is really in the document and removes claims that fail. If the documents only cover half the question, it answers that half and names the rest.</p>
-        <div class="stat-row">
-          <div class="stat"><b>84%</b><span>Relevant documents found in the top 10, vs 65% for keyword search</span></div>
-          <div class="stat"><b>5,183</b><span>Research abstracts in the search test, 300 questions</span></div>
-          <div class="stat"><b>30 / 30</b><span>Live answers correct, on three short documents</span></div>
-          <div class="stat"><b>63</b><span>Tests, run on every push</span></div>
-        </div>
-        <p style="font-size:0.92rem; color:var(--ink-faint); margin-top:4px;"><strong>Best catch:</strong> a small set of documents stored next to a large one got zero search results, with no error. A test now shows the bug and the fix side by side. I also tried hybrid search and a reranker. They made results worse, so I left them out.</p>
-        <div class="card-links">
-          <a href="https://github.com/swagatskalita092/grounded-ask" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </article>
-
-      <article class="project-card reveal" id="flashbuy" style="padding:40px; margin-bottom:28px;">
-        <div class="tag-row">
-          <span class="tag accent">Chaos-tested</span>
-          <span class="tag">FastAPI · PostgreSQL · Redis · RabbitMQ · Docker · Locust</span>
-        </div>
-        <h3 style="font-size:1.6rem;">FlashBuy</h3>
-        <div class="role">Flash-sale checkout backend</div>
-        <p>A checkout for limited stock. A Redis waiting room lets buyers in at a steady rate, PostgreSQL locks the stock row, and a repeated click can't buy twice. Confirmed orders reach a separate service through RabbitMQ, even if a process crashes on the way.</p>
-        <div class="stat-row">
-          <div class="stat"><b>500 / 500</b><span>Checkouts, zero oversold</span></div>
-          <div class="stat"><b>p50 150ms / p99 1.2s</b><span>500 Locust users, 3 replicas</span></div>
-          <div class="stat"><b>53</b><span>Tests on every push/PR (CI)</span></div>
-          <div class="stat"><b>4</b><span>Bugs found & fixed in outbox chaos tests</span></div>
-        </div>
-        <h4 style="margin:20px 0 4px; font-size:0.95rem;">What actually broke, and what caught it</h4>
-        <div class="failure-seq">
-          <svg viewBox="0 0 760 170" role="img" aria-label="Failure sequence: connection pool exhausted under load, caught by requests failing with raw 500 errors, fixed by resizing the pool and returning a proper 503 on transient errors, verified by a regression test.">
-            <line class="fs-line" x1="120" y1="60" x2="330" y2="60"/>
-            <line class="fs-line" x1="450" y1="60" x2="650" y2="60"/>
-            <circle class="fs-node fail" cx="70" cy="60" r="34"/>
-            <circle class="fs-node catch" cx="390" cy="60" r="34"/>
-            <circle class="fs-node fix" cx="700" cy="60" r="34"/>
-            <text class="fs-label" x="70" y="65" text-anchor="middle">FAIL</text>
-            <text class="fs-label" x="390" y="65" text-anchor="middle">CAUGHT</text>
-            <text class="fs-label" x="700" y="65" text-anchor="middle">FIXED</text>
-            <text class="fs-detail" x="70" y="118" text-anchor="middle">Connection pool</text>
-            <text class="fs-detail" x="70" y="132" text-anchor="middle">exhausted under load</text>
-            <text class="fs-detail" x="390" y="118" text-anchor="middle">Requests failed with</text>
-            <text class="fs-detail" x="390" y="132" text-anchor="middle">raw 500 errors</text>
-            <text class="fs-detail" x="700" y="118" text-anchor="middle">Pool resized, proper</text>
-            <text class="fs-detail" x="700" y="132" text-anchor="middle">503 on transient errors</text>
-          </svg>
-        </div>
-        <p style="font-size:0.92rem; color:var(--ink-faint); margin-top:4px;"><strong>Best catch:</strong> a reader noticed that I only tested servers that die, never ones that freeze. A frozen leader could wake up and act twice. It now carries a number that gets refused once a new leader takes over.</p>
-
-        <div class="card-links">
-          <a href="https://github.com/swagatskalita092/flashbuy" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://doi.org/10.5281/zenodo.24279725" target="_blank" rel="noopener">Zenodo DOI ↗</a>
-        </div>
-      </article>
-
-      <article class="project-card reveal" id="fullproof" style="padding:40px;">
-        <div class="tag-row">
-          <span class="tag accent">Open source</span>
-          <span class="tag">Methodology · 15 Claude skills · autopilot agent · CI</span>
-        </div>
-        <h3 style="font-size:1.6rem;">Fullproof Project Toolkit</h3>
-        <div class="role">Public methodology, skills &amp; agent, v1.1.1, DOI-archived</div>
-        <p>A set of Claude skills for building projects that hold up under questioning. Its agent picks an idea, builds it, attacks it with broken versions, has a second agent audit it and writes the docs. A person approves three times along the way.</p>
-        <div class="stat-row">
-          <div class="stat"><b>15</b><span>Importable Claude skills</span></div>
-          <div class="stat"><b>2</b><span>Finished projects built with the agent</span></div>
-          <div class="stat"><b>9</b><span>Methodology docs</span></div>
-          <div class="stat"><a href="https://doi.org/10.5281/zenodo.24427993" target="_blank" rel="noopener">DOI</a><span>Archived on Zenodo</span></div>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/swagatskalita092/fullproof-project-toolkit" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://doi.org/10.5281/zenodo.24427993" target="_blank" rel="noopener">Zenodo DOI ↗</a>
-        </div>
-      </article>
-
-      <article class="project-card reveal" id="bigdatabowl" style="padding:40px; margin-top:28px;">
-        <div class="tag-row">
-          <span class="tag">In progress</span>
-          <span class="tag">Python · Pandas · NumPy · Bootstrap resampling</span>
-        </div>
-        <h3 style="font-size:1.6rem;">NFL Big Data Bowl 2027</h3>
-        <div class="role">Kaggle analytics competition · Open Track · submission open until Jan 2027</div>
-        <p>Do NFL Combine measurements like top speed say anything about a player's movement that his weight doesn't already tell you? The entry can still change until the deadline, so I don't quote results yet.</p>
-        <div class="card-links">
-          <a href="https://github.com/swagatskalita092/combine-tracking-to-nfl-play" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://www.kaggle.com/code/swagatskalita/combine-tracking-to-nfl-play" target="_blank" rel="noopener">Kaggle notebook ↗</a>
-        </div>
-      </article>
-
+<section class="case" id="sopipeline">
+  <h2>Stack Overflow Pipeline with AI On-Call Agent</h2>
+  <p class="kind">One project in two parts. Airflow, dbt, PostgreSQL, LangGraph, Gemini, PyTorch, OpenTelemetry, LangSmith</p>
+  <div class="body">
+    <div>
+      <p><strong>The pipeline</strong> processes 154,621 real Stack Overflow survey answers and publishes only data that passed its checks.</p><p><strong>The agent</strong> steps in when a run fails. It reads the logs, names the cause and quotes the proof. Plain code checks the proposal, and nothing changes until a person approves.</p>
+      <div class="go"><a class="link" href="https://github.com/swagatskalita092/Stack_Overflow_Pipeline" target="_blank" rel="noopener">GitHub</a> <a class="link" href="https://swagatskalita092.github.io/Stack_Overflow_Pipeline/site/" target="_blank" rel="noopener">Live dashboard</a> <a class="link" href="https://doi.org/10.5281/zenodo.24428050" target="_blank" rel="noopener">DOI</a></div>
     </div>
-  </section>
+    <dl class="stats"><div><dt>right cause with live Gemini, on test incidents I wrote</dt><dd>22 of 22</dd></div><div><dt>F1 on unseen logs: my fine-tuned guard model against keyword rules</dt><dd>0.90 vs 0.40</dd></div><div><dt>agent tests</dt><dd>132</dd></div><div><dt>real log lines wrongly flagged</dt><dd>0 of 246</dd></div></dl>
+  </div>
+  <div class="broke">
+    <h3>What broke, and what caught it</h3>
+    <ol class="steps"><li><b>Broke</b>A cut-off CSV file was published without any error.</li><li><b>Caught</b>I caused six failures by hand. This one got through.</li><li><b>Fixed</b>A row-count check now blocks it and keeps the last good release live.</li></ol>
+  </div>
+  <p class="catch"><strong>Best catch:</strong> a planted log line could trick the model into calling a data failure a harmless crash, which allowed a retry. The rule no longer trusts the model's label. The test set is small, so 22 of 22 is a good sign, not a guarantee.</p>
+</section>
 
-  <footer>
-    <div class="wrap footer-row">
-      <div class="footer-links">
-        <a href="https://github.com/swagatskalita092" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/swagat-s-kalita" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:swagatsubhashkalita@gmail.com">Email</a>
-      </div>
-      <div class="footer-note">© <span data-year></span> Swagat Kalita. Passau, Germany.</div>
+<section class="case" id="groundedask">
+  <h2>GroundedAsk</h2>
+  <p class="kind">Question answering over your own documents. pgvector, PostgreSQL, FastAPI, Gemini</p>
+  <div class="body">
+    <div>
+      <p>Every claim has to bring a quote. Plain code checks that the quote is really in the document and removes claims that fail. If the documents cover only half the question, it answers that half and names the rest.</p>
+      <div class="go"><a class="link" href="https://github.com/swagatskalita092/grounded-ask" target="_blank" rel="noopener">GitHub</a></div>
     </div>
-  </footer>
+    <dl class="stats"><div><dt>of relevant documents found in the top 10, against 65% for keyword search</dt><dd>84%</dd></div><div><dt>research abstracts in the search test, 300 questions</dt><dd>5,183</dd></div><div><dt>live answers correct, on three short documents</dt><dd>30 of 30</dd></div><div><dt>tests on every push</dt><dd>63</dd></div></dl>
+  </div>
+  <div class="broke">
+    <h3>What broke, and what caught it</h3>
+    <ol class="steps"><li><b>Broke</b>A small set of documents stored next to a large one could get zero results, with no error.</li><li><b>Caught</b>A test put 5 passages next to 3,000 others.</li><li><b>Fixed</b>The search now continues until it has enough results. The test shows both sides.</li></ol>
+  </div>
+  <p class="catch"><strong>What I left out:</strong> hybrid search and a reranker, the usual advice. I built both and measured them. They made the results worse.</p>
+</section>
 
-  <script src="js/main.js"></script>
+<section class="case" id="flashbuy">
+  <h2>FlashBuy</h2>
+  <p class="kind">Flash-sale checkout backend. FastAPI, PostgreSQL, Redis, RabbitMQ, Docker, Locust</p>
+  <div class="body">
+    <div>
+      <p>A Redis waiting room lets buyers in at a steady rate, PostgreSQL locks the stock row, and a repeated click can't buy twice. Confirmed orders reach a separate service through RabbitMQ, even if a process crashes on the way.</p>
+      <div class="go"><a class="link" href="https://github.com/swagatskalita092/flashbuy" target="_blank" rel="noopener">GitHub</a> <a class="link" href="https://doi.org/10.5281/zenodo.24279725" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+    <dl class="stats"><div><dt>checkouts, none oversold</dt><dd>500 of 500</dd></div><div><dt>p99 checkout time with 500 users on 3 servers. Half took under 150 ms</dt><dd>1.2 s</dd></div><div><dt>tests on every push</dt><dd>53</dd></div><div><dt>bugs found by killing its own services</dt><dd>4</dd></div></dl>
+  </div>
+  <div class="broke">
+    <h3>What broke, and what caught it</h3>
+    <ol class="steps"><li><b>Broke</b>The database connections ran out under load.</li><li><b>Caught</b>Requests failed with raw 500 errors in the load test.</li><li><b>Fixed</b>The pool is larger, and short outages now return a proper 503.</li></ol>
+  </div>
+  <p class="catch"><strong>Best catch:</strong> a reader noticed that I only tested servers that die, never ones that freeze. A frozen leader could wake up and act twice. It now carries a number that is refused once a new leader takes over.</p>
+</section>
+
+<section class="case" id="fullproof">
+  <h2>Fullproof Project Toolkit</h2>
+  <p class="kind">Open-source Claude skills and an agent, v1.1.1</p>
+  <div class="body">
+    <div>
+      <p>Skills for building projects that hold up under questioning. The agent picks an idea, builds it, attacks it with broken versions, has a second agent audit it and writes the docs. A person approves three times along the way.</p>
+      <div class="go"><a class="link" href="https://github.com/swagatskalita092/fullproof-project-toolkit" target="_blank" rel="noopener">GitHub</a> <a class="link" href="https://doi.org/10.5281/zenodo.24427993" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+    <dl class="stats"><div><dt>Claude skills</dt><dd>15</dd></div><div><dt>GitHub stars, and 4 forks</dt><dd>14</dd></div><div><dt>projects built by the agent: OpsGate and Leaseward</dt><dd>2</dd></div><div><dt>tests in those two projects</dt><dd>33</dd></div></dl>
+  </div>
+  <p class="catch"><strong>Best catch:</strong> the audit agent found a claim in Leaseward that was bigger than what the code did, and an empty section in its docs. Both were fixed.</p>
+</section>
+
+<section class="case" id="bigdatabowl">
+  <h2>In progress: NFL Big Data Bowl 2027</h2>
+  <p class="kind">Kaggle competition, open until January 2027. Python, Pandas, NumPy</p>
+  <p class="catch">Do NFL Combine measurements like top speed say anything about a player's movement that his weight doesn't already tell you? The entry can still change, so I don't quote results yet.</p>
+  <div class="go"><a class="link" href="https://github.com/swagatskalita092/combine-tracking-to-nfl-play" target="_blank" rel="noopener">GitHub</a> <a class="link" href="https://www.kaggle.com/code/swagatskalita/combine-tracking-to-nfl-play" target="_blank" rel="noopener">Kaggle notebook</a></div>
+</section>
+
+<footer id="contact">
+  <h2>Let's talk.</h2>
+  <div class="actions">
+    <a class="btn main" href="mailto:swagatsubhashkalita@gmail.com">Email me</a>
+    <a class="btn" href="https://linkedin.com/in/swagat-s-kalita" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/swagatskalita092" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <small>© <span data-year>2026</span> Swagat Kalita, Passau, Germany</small>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>

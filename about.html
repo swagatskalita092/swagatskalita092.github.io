@@ -3,84 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About · Swagat Kalita</title>
-  <meta name="description" content="About Swagat Kalita, AI Software Engineer, M.Sc. Informatik student at the University of Passau.">
+  <title>About Swagat Kalita</title>
+  <meta name="description" content="Swagat Kalita, AI software engineer and M.Sc. Informatik student at the University of Passau.">
+  <meta name="theme-color" content="#2250c8">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="About · Swagat Kalita">
-  <meta property="og:description" content="About Swagat Kalita, AI Software Engineer, M.Sc. Informatik student at the University of Passau.">
+  <meta property="og:title" content="About Swagat Kalita">
+  <meta property="og:description" content="Swagat Kalita, AI software engineer and M.Sc. Informatik student at the University of Passau.">
   <meta property="og:url" content="https://swagatskalita092.github.io/about.html">
   <meta property="og:image" content="https://swagatskalita092.github.io/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="About · Swagat Kalita">
-  <meta name="twitter:description" content="About Swagat Kalita, AI Software Engineer, M.Sc. Informatik student at the University of Passau.">
-  <meta name="twitter:image" content="https://swagatskalita092.github.io/assets/og-image.jpg">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <nav class="site-nav">
-    <div class="wrap nav-row">
-      <a href="index.html" class="brand">Swagat</a>
-      <ul class="nav-links">
-        <li><a href="work.html">Work</a></li>
-        <li><a href="index.html#education">Education</a></li>
-        <li><a href="index.html#publications">Publications</a></li>
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#beyond">Beyond</a></li>
-        <li><a href="cv.html">CV</a></li>
-        <li><a href="about.html#contact" aria-current="page">Contact</a></li>
-      </ul>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html">Swagat Kalita</a>
+  <button class="menu" type="button" aria-expanded="false">Menu</button>
+  <ul>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="cv.html">CV</a></li>
+    <li><a href="about.html" aria-current=page>About</a></li>
+  </ul>
+</nav>
 
-  <div class="page-hero wrap">
-    <h1>About</h1>
-    <p>A bit more context than a résumé has room for.</p>
+<header class="top">
+  <canvas aria-hidden="true"></canvas>
+  <h1>About</h1>
+  <p>More than a CV has room for.</p>
+</header>
+
+<main class="band about">
+  <figure><img src="assets/portrait.webp" alt="Portrait of Swagat Kalita" width="900" height="1232"></figure>
+  <div>
+    <p>I'm an M.Sc. Informatik student at the University of Passau. I build AI features and the backends under them, then try to break both.</p>
+    <p>I care about whether a claim is true, not whether it sounds impressive. That's why every project on the <a class="link" href="work.html">Work</a> page says what went wrong, too.</p>
+    <p>Outside of building things, I teach tennis and I'm picking up German on the side.</p>
+    <h2>Contact</h2>
+    <ul class="contact">
+      <li><a href="mailto:swagatsubhashkalita@gmail.com">Email <span>swagatsubhashkalita@gmail.com</span></a></li>
+      <li><a href="https://linkedin.com/in/swagat-s-kalita" target="_blank" rel="noopener">LinkedIn <span>swagat-s-kalita</span></a></li>
+      <li><a href="https://github.com/swagatskalita092" target="_blank" rel="noopener">GitHub <span>swagatskalita092</span></a></li>
+    </ul>
   </div>
+</main>
 
-  <section style="padding-top:12px;">
-    <div class="wrap about-grid">
+<footer id="contact">
+  <h2>Let's talk.</h2>
+  <div class="actions">
+    <a class="btn main" href="mailto:swagatsubhashkalita@gmail.com">Email me</a>
+    <a class="btn" href="https://linkedin.com/in/swagat-s-kalita" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/swagatskalita092" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <small>© <span data-year>2026</span> Swagat Kalita, Passau, Germany</small>
+</footer>
 
-      <div class="reveal">
-        <div class="portrait-frame" style="width:100%; height:auto; aspect-ratio:900/1232;">
-          <img src="assets/portrait.webp" alt="Portrait of Swagat Kalita">
-        </div>
-      </div>
-
-      <div class="reveal reveal-delay-1">
-        <p style="font-size:1.08rem; color:var(--ink-soft); margin-top:0;">I'm an M.Sc. Informatik student at the University of Passau. I build AI features and the backends under them, then try to break both.</p>
-        <p style="font-size:1.02rem; color:var(--ink-soft);">I care about whether a claim is true, not whether it sounds impressive. That's why every project on the <a href="work.html" style="text-decoration:underline;">Work</a> page says what went wrong, too.</p>
-        <p style="font-size:1.02rem; color:var(--ink-soft);">Outside of building things, I teach tennis and I'm picking up German on the side.</p>
-
-        <div id="contact" class="cv-section" style="margin-top:36px;">
-          <h2>Contact</h2>
-          <div class="contact-list">
-            <a href="mailto:swagatsubhashkalita@gmail.com">✉ swagatsubhashkalita@gmail.com</a>
-            <a href="https://linkedin.com/in/swagat-s-kalita" target="_blank" rel="noopener">in LinkedIn · swagat-s-kalita</a>
-            <a href="https://github.com/swagatskalita092" target="_blank" rel="noopener">⌥ GitHub · swagatskalita092</a>
-            <span>📍 Germany</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap footer-row">
-      <div class="footer-links">
-        <a href="https://github.com/swagatskalita092" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/swagat-s-kalita" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:swagatsubhashkalita@gmail.com">Email</a>
-      </div>
-      <div class="footer-note">© <span data-year></span> Swagat Kalita. Passau, Germany.</div>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
