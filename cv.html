@@ -73,7 +73,7 @@
     <div>
       <h3>Stack Overflow Pipeline with AI On-Call Agent</h3>
       <p class="where">Python, LangGraph, PyTorch, Airflow, dbt</p>
-      <ul><li>Added a LangGraph agent that diagnoses failed runs, quotes log lines as proof and waits for human approval. With live Gemini, it found the cause in 22 of 22 test incidents. Traced with OpenTelemetry and LangSmith.</li><li>Fine-tuned multilingual DistilBERT to screen logs for injected instructions: F1 0.90 on unseen log phrasings vs 0.40 for keyword rules, with 0 of 246 real log lines flagged.</li><li>Built a 10-task weekly Airflow DAG over 154K+ survey responses with dbt models; each run is published only if checks pass. Ran six failure injections by hand; a cut-off CSV got through, so I added a row-count check.</li></ul>
+      <ul><li>Added a LangGraph agent that diagnoses failed runs, quotes log lines as proof and waits for human approval. With live Gemini, it found the cause in 22 of 22 test incidents. Traced with OpenTelemetry and LangSmith.</li><li>Fine-tuned multilingual DistilBERT to screen logs for injected instructions: F1 0.90 on unseen log phrasings vs 0.40 for keyword rules, with 0 of 246 real log lines flagged.</li><li>Built a 10-task weekly Airflow DAG over 154K+ survey responses with dbt models; each run is published only if checks pass. Ran six failure injections by hand; a cut-off CSV got through, so the loader now rejects incomplete files.</li></ul>
     </div>
   </div>
   <div class="fact">

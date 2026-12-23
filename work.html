@@ -62,7 +62,7 @@
   </div>
   <div class="broke">
     <h3>What broke, and what caught it</h3>
-    <ol class="steps"><li><b>Broke</b>A cut-off CSV file was published without any error.</li><li><b>Caught</b>I caused six failures by hand. This one got through.</li><li><b>Fixed</b>A row-count check now blocks it and keeps the last good release live.</li></ol>
+    <ol class="steps"><li><b>Broke</b>A cut-off CSV file was published without any error.</li><li><b>Caught</b>I caused six failures by hand. This one got through.</li><li><b>Fixed</b>The loader now refuses a file that is cut inside a row, and the last good release stays live.</li></ol>
   </div>
   <p class="catch"><strong>Best catch:</strong> a planted log line could trick the model into calling a data failure a harmless crash, which allowed a retry. The rule no longer trusts the model's label. The test set is small, so 22 of 22 is a good sign, not a guarantee.</p>
 </section>
