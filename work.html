@@ -92,7 +92,7 @@
       <p>A Redis waiting room lets buyers in at a steady rate, PostgreSQL locks the stock row, and a repeated click can't buy twice. Confirmed orders reach a separate service through RabbitMQ, even if a process crashes on the way.</p>
       <div class="go"><a class="link" href="https://github.com/swagatskalita092/flashbuy" target="_blank" rel="noopener">GitHub</a> <a class="link" href="https://doi.org/10.5281/zenodo.24279725" target="_blank" rel="noopener">DOI</a></div>
     </div>
-    <dl class="stats"><div><dt>checkouts, none oversold</dt><dd>500 of 500</dd></div><div><dt>p99 checkout time with 500 users on 3 servers. Half took under 150 ms</dt><dd>1.2 s</dd></div><div><dt>tests on every push</dt><dd>53</dd></div><div><dt>bugs found by killing its own services</dt><dd>4</dd></div></dl>
+    <dl class="stats"><div><dt>sold when 50 people bought at once. My first version sold 50 from the same stock</dt><dd>10 of 10</dd></div><div><dt>p99 checkout time with 500 users on 3 servers. Half took under 150 ms</dt><dd>1.2 s</dd></div><div><dt>tests on every push</dt><dd>53</dd></div><div><dt>bugs found by killing its own services</dt><dd>4</dd></div></dl>
   </div>
   <div class="broke">
     <h3>What broke, and what caught it</h3>
