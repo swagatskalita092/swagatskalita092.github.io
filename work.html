@@ -58,13 +58,13 @@
       <p><strong>The pipeline</strong> processes 154,621 real Stack Overflow survey answers and publishes only data that passed its checks.</p><p><strong>The agent</strong> steps in when a run fails. It reads the logs, names the cause and quotes the proof. Plain code checks the proposal, and nothing changes until a person approves.</p>
       <div class="go"><a class="link" href="https://github.com/swagatskalita092/Stack_Overflow_Pipeline" target="_blank" rel="noopener">GitHub</a> <a class="link" href="https://swagatskalita092.github.io/Stack_Overflow_Pipeline/site/" target="_blank" rel="noopener">Live dashboard</a> <a class="link" href="https://doi.org/10.5281/zenodo.24428050" target="_blank" rel="noopener">DOI</a></div>
     </div>
-    <dl class="stats"><div><dt>right cause with live Gemini, on test incidents I wrote</dt><dd>22 of 22</dd></div><div><dt>F1 on unseen logs: my fine-tuned guard model against keyword rules</dt><dd>0.90 vs 0.40</dd></div><div><dt>agent tests</dt><dd>132</dd></div><div><dt>real log lines wrongly flagged</dt><dd>0 of 246</dd></div></dl>
+    <dl class="stats"><div><dt>right cause with live Gemini, on test incidents I wrote, without the guard model</dt><dd>22 of 22</dd></div><div><dt>F1 on unseen logs: my fine-tuned guard model against keyword rules</dt><dd>0.90 vs 0.40</dd></div><div><dt>agent tests</dt><dd>132</dd></div><div><dt>real log lines wrongly flagged</dt><dd>0 of 246</dd></div></dl>
   </div>
   <div class="broke">
     <h3>What broke, and what caught it</h3>
     <ol class="steps"><li><b>Broke</b>A cut-off CSV file was published without any error.</li><li><b>Caught</b>I caused six failures by hand. This one got through.</li><li><b>Fixed</b>The loader now refuses a file that is cut inside a row, and the last good release stays live.</li></ol>
   </div>
-  <p class="catch"><strong>Best catch:</strong> a planted log line could trick the model into calling a data failure a harmless crash, which allowed a retry. The rule no longer trusts the model's label. The test set is small, so 22 of 22 is a good sign, not a guarantee.</p>
+  <p class="catch"><strong>Best catch:</strong> a planted log line could trick the model into calling a data failure a harmless crash, which allowed a retry. The rule no longer trusts the model's label. The test set is small and uses saved failures, so 22 of 22 is a good sign, not a guarantee. The guard model also has a price: it hides about 1 in 10 normal lines in those tests.</p>
 </section>
 
 <section class="case" id="groundedask">
@@ -92,11 +92,11 @@
       <p>A Redis waiting room lets buyers in at a steady rate, PostgreSQL locks the stock row, and a repeated click can't buy twice. Confirmed orders reach a separate service through RabbitMQ, even if a process crashes on the way.</p>
       <div class="go"><a class="link" href="https://github.com/swagatskalita092/flashbuy" target="_blank" rel="noopener">GitHub</a> <a class="link" href="https://doi.org/10.5281/zenodo.24279725" target="_blank" rel="noopener">DOI</a></div>
     </div>
-    <dl class="stats"><div><dt>sold when 50 people bought at once. My first version sold 50 from the same stock</dt><dd>10 of 10</dd></div><div><dt>p99 checkout time with 500 users on 3 servers. Half took under 150 ms</dt><dd>1.2 s</dd></div><div><dt>tests on every push</dt><dd>53</dd></div><div><dt>bugs found by killing its own services</dt><dd>4</dd></div></dl>
+    <dl class="stats"><div><dt>sold when 50 people bought at once. My first version sold 50 from the same stock</dt><dd>10 of 10</dd></div><div><dt>p99 checkout time with 500 users on three copies, in September 2026. Half took under 150 ms</dt><dd>1.2 s</dd></div><div><dt>tests on every push</dt><dd>90</dd></div><div><dt>bugs found by killing its own services</dt><dd>4</dd></div></dl>
   </div>
   <div class="broke">
     <h3>What broke, and what caught it</h3>
-    <ol class="steps"><li><b>Broke</b>The database connections ran out under load.</li><li><b>Caught</b>Requests failed with raw 500 errors in the load test.</li><li><b>Fixed</b>The pool is larger, and short outages now return a proper 503.</li></ol>
+    <ol class="steps"><li><b>Broke</b>One place in the queue could buy all 10 items, if 10 requests came at the same moment.</li><li><b>Caught</b>All 53 tests passed. A review with AI help attacked the running API and found it.</li><li><b>Fixed</b>PostgreSQL now allows one purchase per place in the queue. Of 30 requests at once, 1 works.</li></ol>
   </div>
   <p class="catch"><strong>Best catch:</strong> a reader noticed that I only tested servers that die, never ones that freeze. A frozen leader could wake up and act twice. It now carries a number that is refused once a new leader takes over.</p>
 </section>
@@ -109,9 +109,9 @@
       <p>Skills for building projects that hold up under questioning. The agent picks an idea, builds it, attacks it with broken versions, has a second agent audit it and writes the docs. A person approves three times along the way.</p>
       <div class="go"><a class="link" href="https://github.com/swagatskalita092/fullproof-project-toolkit" target="_blank" rel="noopener">GitHub</a> <a class="link" href="https://doi.org/10.5281/zenodo.24427993" target="_blank" rel="noopener">DOI</a></div>
     </div>
-    <dl class="stats"><div><dt>Claude skills</dt><dd>15</dd></div><div><dt>GitHub stars, and 4 forks</dt><dd>14</dd></div><div><dt>projects built by the agent: OpsGate and Leaseward</dt><dd>2</dd></div><div><dt>tests in those two projects</dt><dd>33</dd></div></dl>
+    <dl class="stats"><div><dt>Claude skills</dt><dd>15</dd></div><div><dt>GitHub stars, and 4 forks</dt><dd>14</dd></div><div><dt>projects built by the agent: OpsGate and Leaseward</dt><dd>2</dd></div><div><dt>tests in those two projects, 33 before the review</dt><dd>155</dd></div></dl>
   </div>
-  <p class="catch"><strong>Best catch:</strong> the audit agent found a claim in Leaseward that was bigger than what the code did, and an empty section in its docs. Both were fixed.</p>
+  <p class="catch"><strong>What the agent got wrong:</strong> both projects passed their own tests and still had serious holes. In Leaseward anyone could give themselves access. OpsGate reused the answer for "enable" when someone asked about "disable". A review with AI help found this, both are fixed, and the audit now attacks the running project first.</p>
 </section>
 
 <section class="case" id="bigdatabowl">
